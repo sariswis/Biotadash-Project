@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_notebooks
+
+# Notebooks
+data_processing/exploration_notebooks/
+
+# Environments
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+vv

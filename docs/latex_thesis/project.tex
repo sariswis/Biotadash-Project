@@ -1,0 +1,1562 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[spanish,es-tabla]{babel} % For Spanish
+\usepackage[left=3cm, right=3cm, top=3cm, bottom=3cm]{geometry} % For margins
+\usepackage[onehalfspacing]{setspace} % For 1.5 line spacing
+\usepackage{charter} % For charter font typeface
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black]{hyperref} % For hyperlinks with colored urls
+\usepackage{xurl} % For breaking long URLs
+\usepackage{graphicx} % For inserting images
+\usepackage[backend=biber, style=apa]{biblatex} % For references
+\usepackage{csquotes} % For quotes
+\usepackage{pdflscape} % For rotating
+\usepackage{xltabular} % For better tables
+\usepackage{array} % For arrays
+\usepackage{enumitem} % for compact itemize
+\usepackage{float}
+
+\emergencystretch=\maxdimen % Limit the paragraphs horizontally
+\hyphenpenalty=10000 % Avoid hyphens
+
+\addbibresource{bibliography.bib} % Import the bibliography file
+
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}} % enforce raggedright in tabularx
+
+\usepackage{caption}
+\PassOptionsToPackage{hooks=false}{caption}
+
+% Document
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace{2cm}
+
+    \begin{center}
+        \includegraphics[width=0.5\linewidth]{figures/uniandes_logotype.png}
+    \end{center}
+    \vspace{2.5cm}
+
+    {\Large \textbf{BiotaDash: desarrollo de un producto de datos para el análisis de la microbiota intestinal humana} \par}
+    \vspace{3cm}
+
+    {\large Presentado por: \par}
+    {\large Sara Sofía Cárdenas Rodríguez \par}
+    \vspace{2cm}
+    
+    {\large Asesor: Juan Pablo Reyes Gómez Ph.D \par}
+    \vspace{3cm}
+
+    {\large Universidad de los Andes \par}
+    {\large Departamento de Ingeniería de Sistemas y Computación \par}
+    {\large Bogotá, Colombia \par}
+    {\large 2025 \par}
+    \vspace{2cm}
+\end{titlepage}
+
+\newpage
+\section{Resumen}
+
+Este proyecto investigativo desarrolla una solución basada en datos para la gestión, caracterización y visualización de conjuntos de datos de microbiota intestinal humana, facilitando el análisis exploratorio de datos de sujetos humanos y microorganismos a partir de una perspectiva que integra enfoques clínicos y biológicos. Para lograrlo, se diseñó una aplicación web con tableros de control interactivos que permiten explorar posibles asociaciones entre la demografía, el perfil clínico de las personas y la composición de la microbiota. 
+
+Esta herramienta ofrece funcionalidades clave como la integración de las diferentes piezas de información recolectadas para este tipo de análisis, la incorporación de metadatos humanos y microbianos, y la representación visual de indicadores relevantes para la investigación en salud. El sistema fue desarrollado siguiendo la metodología ASUM-DM, la cual guió la incorporación de un modelo multidimensional para la consulta de datos y la presentación de visualizaciones orientadas al análisis descriptivo y diagnóstico. Como resultado, se obtuvo un producto que no solo permite la exploración efectiva de datos clínicos y biológicos, sino que también estimula el desarrollo de hipótesis novedosas y preguntas de investigación relevantes en el estudio del microbioma humano.
+
+\textbf{Palabras clave:} Tableros de control, Modelo multidimensional, Análisis de datos, Microbiota humana, Aplicación web.
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Introducción}
+
+El tracto gastrointestinal humano está habitado por una comunidad microbiana vasta y diversa conocida como la microbiota intestinal, que se compone de miles de millones de bacterias, arqueas, virus y hongos que participan en interacciones dinámicas y complejas \parencite{Sekirov2010}. Estos microorganismos desempeñan un papel crucial en varios procesos fisiológicos, como la protección contra patógenos, la modulación del sistema inmunitario, la regulación metabólica, la facilitación de la digestión de los alimentos y la secreción de neurotransmisores, entre otras funciones \parencite{CMED2020}. Sin embargo, ciertas composiciones o desequilibrios en la microbiota intestinal se han identificado como factores clave en la patogénesis de muchas enfermedades, tales como la obesidad, el alto riesgo cardiometabólico, la enfermedad inflamatoria intestinal (EII), la diabetes, el cáncer, la enfermedad de Alzheimer y el trastorno del espectro autista \parencite{Gebrayel2022}.
+
+Muchas de estas condiciones han alcanzado proporciones alarmantes. En 2022, aproximadamente el 16 \% de los adultos mayores de 18 años de edad eran obesos, y la prevalencia mundial de la obesidad se había duplicado entre 1990 y 2022 \parencite{OMS2024}. En ese mismo año, el número de personas afectadas por EII superó los 10 millones en todo el mundo, con una prevalencia que aumenta con la edad de los pacientes \parencite{Ampersand2022}. Además, las enfermedades cardiometabólicas han sido la principal causa de muerte en las sociedades occidentales durante las últimas décadas, con un comportamiento fuertemente creciente en países de bajos y medianos ingresos, incluida Colombia \parencite{Wageningen2023}.
+
+Sumado a esto, es importante tener en cuenta que la composición de la microbiota varía notablemente entre individuos debido a una combinación de factores internos y externos. Entre estos resaltan la localización geográfica \parencite{Escobar2014}, la dieta \parencite{GarciaVega2020}, la edad y el sexo biológico \parencite{DeLaCuestaZuluaga2019AgeSex}, el origen étnico \parencite{Brooks2018} y el uso de antibióticos. De igual forma, cada comunidad desarrolla una huella microbiana característica influenciada por su grado de exposición a fenómenos como la globalización, la urbanización y la adopción de hábitos de consumo occidentales. Estas diferencias se hacen más claras al comparar la diversidad microbiana y la incidencia de enfermedades entre poblaciones urbanas y rurales en distintos lugares del mundo \parencite{DelaCuestaZuluaga2018Westernization}.
+
+Por estas razones, existe un interés científico y médico significativo en el entendimiento, modelado y análisis de la microbiota intestinal para profundizar la comprensión de su papel en la salud y la enfermedad humana. El avance de estos conocimientos podría promover la mejora de las estrategias diagnósticas, terapéuticas y preventivas existentes y futuras \parencite{Sekirov2010}, como la medicina y la nutrición personalizada.
+
+\section{Justificación}
+
+En los últimos años, el estudio de la microbiota ha experimentado un notable progreso impulsado por el desarrollo de tecnologías de secuenciación de alto rendimiento, las cuales han facilitado la cuantificación precisa de una amplia variedad de microorganismos \parencite{Li2015}. Como resultado, se ha generado y acumulado una gran cantidad de datos provenientes de diversos estudios e investigaciones relacionados con la microbiota, los cuales tienen el potencial de transformarse desde productos de la investigación de microorganismos hasta soluciones clínicas innovadoras como la asistencia sanitaria inteligente \parencite{Shen2023}. 
+
+Sin embargo, las particularidades y el enorme volumen de estos datos plantean desafíos estadísticos y computacionales considerables, lo cual impacta negativamente la obtención de conclusiones válidas y de amplia aplicabilidad en esta área. Esto se debe a que frecuentemente una sola muestra puede producir cientos de millones de secuencias de lecturas cortas \parencite{Li2015} y estar asociada a una cantidad no despreciable de metadatos. Para abordar estos desafíos, se han propuesto diversos modelos computacionales, técnicas avanzadas de secuenciación y herramientas informáticas para el análisis de este tipo de datos. Asimismo, las bases de datos (como las de ARN, de genomas de referencia, de genómica funcional, entre otras), las bases de conocimiento y los repositorios de datos de investigación juegan un papel fundamental en la gestión y el aprovechamiento eficiente de la información generada \parencite{Shen2023}.
+
+Igualmente, se han propuesto múltiples métodos y buenas prácticas que han ido evolucionando con el tiempo. Esto responde a la imposibilidad de aplicar un único \textit{pipeline} de análisis para todos los casos de estudio \parencite{Conesa2016}, así como a la constante reevaluación que realizan estadísticos y ecólogos sobre las propiedades o limitaciones de las técnicas más utilizadas, adaptándolas a las demandas específicas de cada investigación \parencite{Buttigieg2014}. Así, destacan las técnicas de cuantificación de transcripción, el análisis de expresión diferencial, el perfilamiento funcional y la visualización metagenómica \parencite{Conesa2016}. 
+
+Además, en el ámbito estadístico es fundamental prestar especial atención al manejo de datos composicionales \parencite{Fernandes2014} y matrices dispersas. En la preparación de datos, vale la pena ser cuidadoso con la normalización, la alta correlación entre variables, los factores de confusión y el ajuste de la tasa de descubrimiento falso (FDR), entre otros \parencite{Conesa2016}. Además, en lo que respecta a la visualización, se recomienda el uso de gráficas como mapas de calor, diagramas de dispersión para los resultados de métodos PCoA o PCA, dendrogramas, \textit{clustermaps}, curvas de rarefacción, diagramas de barras, de caja y de violín. Esto se debe a que en la mayoría de los casos un investigador solo puede procesar la vasta cantidad de datos si es provisto de herramientas para visualizar estos complejos \textit{datasets}, dadas sus características intrínsecas de multidimensionalidad, manejo de jerarquías y conectividad. Otra razón es que la visualización no solo es útil para la representación gráfica tradicional, sino que es una herramienta esencial para los análisis exploratorios en el campo de la biología, por lo que los gráficos seleccionados deben facilitar este fin \parencite{Sudarikov2017}. 
+
+En cuanto a las herramientas que integran estas técnicas y buenas prácticas, destacan las plataformas de datos para el microbioma, las cuales proporcionan una mayor comodidad para el almacenamiento, la anotación y el análisis de datos microbiológicos. En particular, resalta la presencia de interfaces web con funcionalidades como la creación e intercambio de análisis estadísticos (con MG-RAST) \parencite{Keegan2016}, el procesamiento de datos brutos (con Nephele) \parencite{Weber2017}, la disposición de guías para el análisis estadístico (con GUSTA ME) \parencite{Buttigieg2014}, el minado de asociaciones ambientales (con Calypso) y la visualización de resultados estadísticos (con MicrobiomeAnalyst) \parencite{Shen2023}. 
+
+Un aspecto destacable de GUSTA ME es que tiene en cuenta que muchos biólogos aún están en el proceso de adquirir un entendimiento profundo de las técnicas estadísticas empleadas y sus limitaciones. Esta dificultad surge, en gran medida, debido a la elevada cantidad de conocimiento técnico requerido y a la constante evolución de las metodologías, donde incluso cambios aparentemente menores pueden afectar notoriamente la reproducibilidad de los resultados \parencite{Buttigieg2014}. Otra característica relevante que es provista por plataformas como IGV es la capacidad de integrar datos provenientes de múltiples fuentes, lo que le permite a los investigadores realizar comparaciones más robustas \parencite{Thorvaldsdottir2012}. Finalmente, sistemas como Knomics-Biota son capaces de incorporar metadatos como el estado clínico, la información demográfica y los factores relacionados al diseño experimental, lo cual amplía las posibilidades de exploración de datos y generación de hipótesis \parencite{Efimova2018}.
+
+A pesar de las múltiples cualidades que ofrecen este tipo de plataformas consideradas en conjunto, existen ciertas limitaciones derivadas de la especialización de cada herramienta en tareas o análisis específicos. En primer lugar, no todas las plataformas cuentan con funcionalidades como el procesamiento de datos brutos de secuencias de ADN del gen 16S ARNr, así como estrategias comparativas, manejo de metadatos de los sujetos humanos o visualizaciones interactivas \parencite{Efimova2018}. Otro problema relacionado consiste en la dificultad de obtener \textit{insights} para ciertos enfoques investigativos. En particular, no suele haber un análisis explícito de las implicaciones o correlaciones de la composición microbiana con la caracterización de las personas estudiadas, ni tampoco con la salud y la enfermedad humana. Esto deja de lado el enfoque clínico en favor de una perspectiva biológica, a pesar de que ambas ramas suelen integrarse en los proyectos de investigación. 
+
+Por otro lado, la gestión, almacenamiento y consulta de datos microbiológicos puede complicarse por la variedad de formatos y variables registradas. Por ello, la unificación de esta información en un sistema estructurado podría aportar beneficios significativos, especialmente por la ejecución de consultas flexibles sobre los datos y la visualización mediante tableros de control. Finalmente, en estas plataformas existe un desequilibrio en la representación geográfica de los datos, ya que una gran proporción de la información disponible proviene de estudios realizados en Estados Unidos, Europa y Asia. Esto deja a la microbiota de países latinoamericanos como Colombia en un estado de subrepresentación \parencite{Escobar2014}, lo que limita la comprensión de la diversidad microbiana en estas regiones y su potencial impacto en la salud. En consecuencia, los factores anteriormente mencionados reducen la disponibilidad y viabilidad de las plataformas para llevar a cabo los análisis y cumplir con los propósitos investigativos.
+
+Teniendo en cuenta lo anterior, el presente proyecto de grado aborda ciertos puntos de mejora en la analítica de datos de la microbiota intestinal. Su meta principal es entonces integrar explícitamente el enfoque clínico con el biológico, permitiendo un entendimiento más detallado de las relaciones entre la composición de la microbiota y las características de las personas examinadas, incluyendo su estado de salud. Para esto, incorporará funcionalidades clave como el manejo de grandes volúmenes de datos multivariados en un sistema de información, la integración de metadatos humanos y la visualización de tableros interactivos con fines tanto descriptivos como diagnósticos.
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar una solución basada en datos para la gestión, caracterización y visualización de conjuntos de datos de microbiota intestinal humana, permitiendo un análisis integral y generando conocimientos aplicables desde enfoques clínicos y biológicos.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+    \item Implementar un sistema de información estructurado que facilite el acceso, la visualización y el análisis de datos y metadatos de la microbiota, para garantizar una exploración eficiente e intuitiva.
+    \item Construir tableros de control interactivos que proporcionen información sobre la composición microbiana y la caracterización de las personas examinadas, permitiendo el análisis descriptivo y diagnóstico de los datos de la microbiota.
+    \item Desarrollar una solución web basada en datos que permita la carga y procesamiento de datos, al igual que la presentación de tableros de control relacionados con la microbiota, con el fin de apoyar el análisis microbiológico en proyectos de investigación.
+    \item Realizar una validación cualitativa con expertos en analítica de datos y microbiología, para evaluar la aplicabilidad, utilidad y pertinencia de la solución propuesta.
+\end{itemize}
+
+\section{Metodología}
+
+\subsection{Metodología del proyecto}
+
+Este proyecto investigativo se realizará utilizando la metodología ASUM-DM (Analytics Solutions Unified Method for Data Mining, en inglés) de IBM \parencite{IBM2015}. Este enfoque proporciona una estrategia iterativa de diez pasos para entregar una solución analítica robusta.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.8\linewidth]{figures/methodology.pdf}
+	\caption{Metodología ASUM-DM}
+	\label{fig:methodology}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Entendimiento del negocio:} Tiene como propósito definir el problema, los objetivos del proyecto y los requerimientos de la solución desde el punto de vista de la organización, con el fin de sentar las bases del producto analítico.
+    \item \textbf{Enfoque analítico:} Se expresa el problema y los objetivos de la organización en términos y metas de carácter analítico. 
+    \item \textbf{Requerimientos de datos:} Se definen los datos que se usarán con el fin de cumplir los objetivos del proyecto. Por ello, se identifican las posibles fuentes de datos y las variables a utilizar.
+    \item \textbf{Recolección de datos:} Se adquieren los datos disponibles a partir de fuentes internas y externas a la organización.
+    \item \textbf{Entendimiento de datos:} Se comprende el contenido de los datos a través de estadísticas descriptivas y técnicas de visualización. También se evalúa su calidad y se descubren los primeros \textit{insights}.
+    \item \textbf{Preparación de datos:} Se construye el conjunto de datos con el cual se trabajará posteriormente. Para esto se realizan labores de limpieza, integración, formateo y transformación sobre los datos recolectados.
+    \item \textbf{Modelado:} Se construyen modelos descriptivos, diagnósticos o predictivos según el enfoque analítico previamente definido. 
+    \item \textbf{Evaluación del modelo:} Se evalúan los modelos para comprender su aptitud y asegurarse de que abordan el problema planteado de forma adecuada y completa. Para ello, se pueden hacer pruebas de calidad y validaciones directas con el cliente.
+    \item \textbf{Despliegue de la solución:} Cuando se ha llegado a un modelo satisfactorio, se despliega en un entorno de producción determinado por las necesidades de la organización.
+    \item \textbf{Retroalimentación:} Se recopilan los resultados del modelo implementado para retroalimentar o ajustar el modelo a lo largo del tiempo.
+\end{enumerate}
+
+Adicionalmente, como la solución esperada corresponde a un producto de software, se optó por utilizar metodologías ágiles de desarrollo para priorizar la satisfacción del cliente, la entrega frecuente de software funcional y la incorporación continua de la retroalimentación durante la implementación. 
+
+\subsection{Conjuntos de datos}
+
+Para tener un \textit{dataset} robusto como punto de partida, el cliente optó por utilizar un conjunto de datos que fue recolectado entre junio y diciembre de 2014. Sus piezas de información describen una cohorte de 441 colombianos que vivían en cinco ciudades principales de este país (Bogotá, Medellín, Cali, Barranquilla y Bucaramanga). Estos individuos fueron inscritos en proporciones similares por categoría de índice de masa corporal (IMC), ciudad de origen, sexo al nacer y rango de edad. Durante la recolección de datos, se excluyeron sujetos con bajo peso (es decir, IMC $< 18,5$ $kg/m^2$), mujeres embarazadas, individuos que habían consumido antibióticos o antiparasitarios en los tres últimos meses y personas diagnosticadas con ciertas enfermedades conocidas por afectar la composición de la microbiota (enfermedades neurodegenerativas, cáncer actual o reciente y afecciones gastrointestinales).
+
+De cada individuo se tiene su información sociodemográfica (ciudad de origen, género, edad y estrato socioeconómico), sus medidas antropométricas (peso, altura, circunferencia de la cintura y porcentaje de grasa corporal) junto a datos clínicos (mediciones directas como la presión arterial, mediciones en sangre como el perfil lipídico e información adicional como el consumo de medicamentos actual). También se obtuvo la caracterización del microbioma de esta cohorte mediante secuenciación de ARNr 16S a partir de muestras fecales, obteniendo la matriz de conteos y las taxonomías de los microorganismos encontrados. Por último, se cuantificó la dieta habitual de estas personas gracias a las entrevistas realizadas por el equipo sobre la ingesta de alimentos en las últimas 24 horas \parencite{DeLaCuestaZuluaga2023}. 
+
+\section{Diseño e implementación}
+
+\subsection{Entendimiento del negocio}
+
+Durante esta fase se sostuvieron reuniones con el cliente, quien es investigador líder de la Facultad de Ciencias Biológicas de la Universidad de los Andes, con el propósito de comprender a profundidad sus necesidades, objetivos investigativos y expectativas frente al producto de datos. Estos espacios permitieron resolver dudas técnicas y conceptuales relacionadas con la integración de datos microbiológicos y clínicos, así como aclarar los principales requerimientos funcionales a incluir en la solución. Dichas conversaciones facilitaron la priorización de los componentes del software, como los encargados de la incorporación de perfiles clínicos y sociodemográficos, así como el tipo de visualizaciones que debía soportar la herramienta.
+
+Paralelamente, se realizó un proceso de documentación y análisis del estado del arte. Esta tarea estuvo enfocada en la comprensión de los estudios y la comparación de plataformas de analítica de microbiota, con el fin de identificar buenas prácticas, limitaciones recurrentes y oportunidades de mejora. De esta forma, la revisión abarcó desde modelos de visualización hasta resultados de integración de metadatos, y fue fundamental para sentar las bases conceptuales del sistema y fortalecer sus factores diferenciadores.
+
+\subsubsection{Historias de usuario}
+
+Bajo el marco del desarrollo ágil de este producto de software, se utilizaron historias de usuario como herramienta para levantar requerimientos funcionales desde el punto de vista del usuario final. Estas pequeñas unidades de trabajo permiten establecer las funcionalidades que la aplicación debe tener para cubrir las necesidades y cumplir con las expectativas de los \textit{stakeholders}, en este caso del cliente y de los futuros investigadores que usen la herramienta. De esta forma, las historias de usuario no solo son útiles para plasmar los objetivos del proyecto y los requerimientos de la solución, sino que también son vitales para mejorar la planificación del trabajo y las estimaciones del tiempo requerido para el desarrollo. 
+
+En particular, para cada historia se definió el perfil del usuario, su intención, y la finalidad de sus acciones dentro del sistema, bajo el formato de \textit{«Como ``perfil de usuario'', yo quiero ``intención'' para ``finalidad''»} \parencite{Rehkopf2018}. De esta forma, se definieron dos roles, ``Usuario'' y ``Administrador'', donde el primero representa al usuario final y el segundo agrupa a los desarrolladores o personal administrativo con permisos adicionales en la aplicación. No obstante, por el alcance de este proyecto solo se crearon historias de usuario para el primer rol. 
+
+También se definieron tres tipos de prioridades para las historias, las cuales permiten categorizar la importancia de su implementación y así optimizar el tiempo y los recursos durante el desarrollo. En concordancia con esto, se optó por utilizar los tipos ``Obligatoria'', ``Deseable'' y ``Opcional''. Las historias obligatorias representan las funcionalidades esenciales sin las cuales la aplicación no cumpliría los objetivos planteados. Las deseables, aunque no críticas, aportan un valor significativo a la experiencia del usuario. Por último, las opcionales son funcionalidades que podrían considerarse en futuras iteraciones o trabajos. Esta clasificación estructuró la planificación del proyecto al asegurar que las funcionalidades más importantes fueran desarrolladas con prontitud, manteniendo un balance entre las expectativas de los \textit{stakeholders} y la viabilidad técnica.
+
+Como complemento a esto, se realizó la selección y asignación de los puntos de historia, los cuales permiten estimar el tiempo de desarrollo en función de la complejidad, el volumen de trabajo y la incertidumbre de la implementación. Por ello, se optó por trabajar con los números 1, 2, 3, 5, 8, 13, 20 y 40. La selección de estos valores se debe a la buena práctica de utilizar números cercanos a la serie de Fibonacci, con el fin de diferenciar más fácilmente la magnitud del tiempo a invertir \parencite{Vige2025}. Por último, cada historia de usuario tiene al menos tres criterios de aceptación, los cuales permiten validar el cumplimiento preciso de las necesidades del usuario final y la implementación completa de la funcionalidad.
+
+Teniendo en cuenta lo anterior, la tabla \ref{tab:user_stories} presentará la lista de historias de usuario con sus prioridades. Adicionalmente, los puntos de historia y los criterios de aceptación están como anexos, desde la tabla \ref{tab:detail_1} hasta la \ref{tab:detail_10}.
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash\hsize=0.4\hsize}X|>{\raggedright\arraybackslash\hsize=1.25\hsize}X|>{\raggedright\arraybackslash\hsize=0.6\hsize}X|>{\raggedright\arraybackslash\hsize=1.75\hsize}X|}
+	\caption{Listado de historias de usuario} \label{tab:user_stories} \\
+	\hline
+	\textbf{Id} & \textbf{Nombre} & \textbf{Prioridad} & \textbf{Historia de usuario} \\
+	\hline
+	\endhead 
+	HU-01 & Subir datos de microorganismos                              & Opcional    & Como usuario, quiero subir archivos de texto con datos de secuenciación 16S rRNA de microbiota intestinal, para poder realizar análisis exploratorios microbianos.                                                                        \\ \hline
+	HU-02 & Subir metadatos humanos                                     & Opcional    & Como usuario, quiero subir archivos de texto con metadatos humanos (por ejemplo, demografía o perfil clínico), para poder integrar análisis microbianos, sociodemográficos y/o de salud humana.                                            \\ \hline
+	HU-03 & Subir metadatos de microorganismos                          & Opcional    & Como usuario, quiero subir archivos de texto con metadatos de microorganismos (por ejemplo, taxonomía o árboles filogenéticos), para poder identificar con precisión los microorganismos y enriquecer el análisis exploratorio microbiano. \\ \hline
+	HU-04 & Subir metadatos de la dieta                                    & Opcional    & Como usuario, quiero subir archivos de texto con metadatos de dieta (por ejemplo, entrevistas sobre la ingesta de alimentos en las últimas 24 horas), para poder integrar análisis microbianos y de dieta humana.                                                         \\ \hline
+	HU-05 & Visualizar la preparación de datos                             & Opcional    & Como usuario, quiero visualizar el perfilamiento de los datos de microbiota y los pasos de preprocesamiento, para poder seleccionar las operaciones de preparación de datos más adecuadas y asegurarme de que funcionan como se espera.          \\ \hline
+	HU-06 & Visualizar la preparación de metadatos                         & Opcional    & Como usuario, quiero visualizar el perfilamiento de los metadatos y los pasos de preprocesamiento, para poder seleccionar las operaciones de preparación de datos más adecuadas y asegurar una integración adecuada con los datos de la microbiota. \\ \hline
+	HU-07 & Preparar los datos                                          & Deseable    & Como usuario, quiero preparar los datos como lo especifiqué, para asegurarme de que estén listos para el análisis y la visualización.                                                                                                   \\ \hline
+	HU-08 & Preparar los metadatos                                      & Deseable    & Como usuario, quiero preparar los metadatos como lo especifiqué, para asegurarme de que estén listos para la visualización e integración con los datos de la microbiota.                                                                   \\ \hline
+	HU-09 & Seleccionar los análisis a realizar                         & Opcional    & Como usuario, quiero seleccionar los análisis descriptivos o diagnósticos a realizar, para poder visualizar los gráficos de mi interés.                                                                                                             \\ \hline
+	HU-10 & Ver guías de métodos estadísticos y de preparación de datos & Deseable    & Como usuario, quiero acceder a guías que expliquen los métodos estadísticos y técnicas de preparación de datos utilizadas en la plataforma, para conocer la aplicabilidad y limitaciones de estos métodos.                                \\ \hline
+	HU-11 & Ver un análisis demográfico descriptivo de una cohorte      & Obligatoria & Como usuario, quiero ver un análisis demográfico descriptivo de una cohorte en un tablero de control, para poder identificar factores de confusión, variables diferenciadoras y sus distribuciones.                                                    \\ \hline
+	HU-12 & Ver un análisis clínico descriptivo de una cohorte          & Obligatoria & Como usuario, quiero ver un análisis clínico descriptivo de una cohorte en un tablero de control, para poder identificar sus principales características, como perfiles clínicos, medidas antropométricas e indicadores de salud.                      \\ \hline
+	HU-13 & Ver un análisis descriptivo de la composición microbiana    & Obligatoria & Como usuario, quiero ver un análisis descriptivo de la composición microbiana en un tablero de control, para poder identificar sus principales características biológicas, como diversidades y perfiles taxonómicos.                                   \\ \hline
+	HU-14 & Ver un análisis descriptivo de la dieta humana              & Opcional    & Como usuario, quiero ver un análisis descriptivo de la dieta de una cohorte en un tablero de control, para poder identificar las principales características de la calidad de la dieta, grupos de alimentos y nutrientes.                              \\ \hline
+	HU-15 & Ver un análisis demográfico diagnóstico de una cohorte      & Obligatoria & Como usuario, quiero ver un análisis demográfico diagnóstico de una cohorte en un tablero de control, para poder identificar relaciones entre la composición de la microbiota y los factores demográficos.                                             \\ \hline
+	HU-16 & Ver un análisis clínico diagnóstico de una cohorte          & Obligatoria & Como usuario, quiero ver un análisis clínico diagnóstico de una cohorte en un tablero de control, para poder identificar relaciones entre la composición de la microbiota y variables clínicas.                                                        \\ \hline
+	HU-17 & Ver un análisis diagnóstico de la composición microbiana    & Obligatoria & Como usuario, quiero ver un análisis diagnóstico de la composición microbiana en un tablero de control, para poder probar hipótesis o identificar correlaciones sobre microorganismos.                                                                 \\ \hline
+	HU-18 & Ver un análisis diagnóstico de la dieta humana              & Opcional    & Como usuario, quiero ver un análisis diagnóstico de la dieta de una cohorte en un tablero de control, para poder identificar relaciones entre la calidad de la dieta, los grupos de alimentos y la composición de la microbiota intestinal.            \\ \hline
+	HU-19 & Registrarse                                              & Deseable & Como usuario, quiero registrarme en la aplicación para poder crear y acceder a mis propios estudios.                                                                                                                                          \\ \hline
+	HU-20 & Iniciar sesión                                              & Obligatoria & Como usuario, quiero iniciar sesión en la aplicación, para poder acceder a mi perfil y mis estudios.                                                                                                                                          \\ \hline
+	HU-21 & Ver la página de inicio                                     & Deseable    & Como usuario, quiero ver la página de inicio, para poder gestionar mis estudios e información personal.                                                                                                                                   \\ \hline
+	HU-22 & Cerrar sesión                                               & Obligatoria & Como usuario, quiero cerrar sesión en la aplicación, para asegurar la seguridad de mi cuenta y prevenir accesos no autorizados cuando no estoy utilizando la aplicación.                                                                  \\ \hline
+\end{xltabular}
+
+\subsection{Enfoque analítico}
+
+Para responder a las necesidades de los investigadores involucrados, se emplearon técnicas de analítica de datos. En primer lugar, se decidió optar por un modelo multidimensional para guardar los datos y permitir consultas orientadas a la visualización. 
+
+Adicionalmente, se evidenció la necesidad de contar con tableros de control interactivos con fines descriptivos y diagnósticos, los cuales estarán enfocados en explorar los datos pertenecientes a la demografía de los sujetos, la valoración clínica y las características de los microorganismos. 
+
+\subsection{Requerimientos de datos}
+
+Para construir el producto de datos propuesto, fue necesario contar con los metadatos sobre la demografía de los sujetos, sobre su perfil desde un punto de vista clínico (medidas antropométricas, análisis de sangre y muestras fecales, mediciones físicas como la toma de tensión arterial y encuestas sobre actividad física) y sobre la caracterización de los microorganismos (clasificación taxonómica). Otro conjunto de datos de suma importancia es la matriz de recuento microbiano, la cual relaciona sujetos de un estudio con los OTUs presentes en su cuerpo, indicando su abundancia absoluta.
+
+\subsection{Recolección de datos}
+
+Todos los datos necesarios fueron obtenidos satisfactoriamente. La gran mayoría de ellos fueron adquiridos a partir de repositorios públicos de GitHub o bases de datos públicas, pertenecientes a artículos científicos \textit{Open Access}. Las licencias de estas fuentes son de carácter internacional y de acceso abierto, teniendo artículos con Creative Commons CC BY 4.0 y repositorios de código con licencia MIT. De acuerdo con sus lineamientos respectivos, CC BY permite el uso de los datos asociados a los artículos siempre y cuando se cite la fuente \parencite{CreativeCommons2009}, lo cual se hizo consistentemente. 
+
+Cabe resaltar que, dado que estos datos fueron sugeridos por el experto de la Facultad de Ciencias Biológicas de la Universidad de los Andes en calidad de interesado, también se contactó directamente al propietario de dichos repositorios. De esta forma, el coordinador de una de las líneas de investigación del centro Vidarium, fundado por el Grupo Nutresa, otorgó su aval para los fines académicos previamente mencionados.
+
+No obstante, algunas variables fueron agregadas con el propósito de enriquecer la base de datos a partir de fuentes externas. En particular, las coordenadas geográficas correspondientes a las ubicaciones de interés fueron obtenidas mediante consultas en fuentes públicas disponibles en línea, verificando su consistencia con la información oficial de cada lugar. Posteriormente, dichas coordenadas fueron visualizadas mediante la librería MapLibre GL JS \parencite{MapLibre2020}, integrada en la herramienta de visualización seleccionada Plotly \parencite{Plotly2013}, con el propósito de representar la distribución espacial de los lugares de origen.
+
+Respecto al manejo ético, todos estos procedimientos de recolección de datos fueron aprobados por el Comité de Ética de la Facultad de Ingeniería bajo el perfil de un proyecto con riesgo mínimo. Algunos puntos que refuerzan esta valoración positiva son la presencia de datos anonimizados usados ya por varias publicaciones científicas y el seguimiento de los principios de la Declaración de Helsinki en materia de recolección y tratamiento de datos. Dentro de este labor realizada por los propietarios de los datos resalta la presencia de consentimientos informados y la aprobación del Comité de Bioética de la Universidad de Antioquia \parencite{GuzmanCastaneda2020}.
+
+\subsection{Entendimiento de datos}
+
+Para el siguiente análisis, se realiza un perfilamiento general y se consideran 4 perspectivas de calidad de datos: completitud, unicidad, validez y consistencia. Este proceso de exploración de datos fue documentado en Jupyter Notebooks, los cuales fueron guardados en la carpeta del \textit{backend} de la aplicación.
+
+
+Se contó con los siguientes conjuntos de datos, los cuales fueron provistos en su totalidad por el artículo de \textcite{DelaCuestaZuluaga2018Westernization}:
+
+\begin{enumerate}
+	\item \textbf{Conjunto de datos antropométricos} \verb|microbio_selected.meta| \textbf{renombrado como} \verb|anthro_data.meta|\textbf{:} Fue obtenido del repositorio de GitHub westernization del usuario jsescobar \parencite{Escobar2018Westernization}. Cuenta con 441 filas y 33 columnas. Su diccionario de datos se encuentra en la tabla \ref{tab:dict_anthro}.
+	
+	\begin{itemize}
+		\item \textbf{Perfilamiento de datos:} Cuenta con 9 variables categóricas y 24 numéricas. En esta diferenciación se tiene en cuenta que si bien el estatus socioeconómico tiene un tipo de dato numérico, en Colombia corresponde a los 6 estratos. Respecto al primer tipo de variables resalta la ciudad de origen, el estatus socioeconómico y el sexo biológico. Para el segundo tipo destaca la edad, el índice de masa corporal (IMC), la circunferencia de la cintura, el porcentaje de grasa corporal y algunas columnas que indican el consumo de macronutrientes.
+		
+		\item \textbf{Calidad de datos:} Se encontraron problemas menores de completitud de datos en las columnas de LDL y presión arterial sistólica, ya que se encontraron valores faltantes en menos del 0.5\% de las filas.
+		
+		Hay problemas de consistencia semántica con respecto al otro conjunto de datos de sujetos humanos, ya que hay varias columnas que hacen referencia al mismo concepto pero tienen un nombre diferente. También hay problemas de consistencia respecto al otro conjunto de datos y/o presentación esperada. Esto ocurre en las variables categóricas que se rigen por enumeraciones, como la presencia de sangre oculta en la muestra y la categoría de IMC del sujeto.
+		
+		Respecto a la validez, la variable que representa el lugar de origen presenta errores ortográficos, pero esto no afecta la consistencia dada la ausencia de acentos en todo el conjunto de datos. Adicionalmente, la presión sistólica está codificada como un número decimal, en vez de emplear un número entero.
+		
+		\item \textbf{Análisis adicionales:} Se realizaron análisis de correlaciones, encontrando correlaciones positivas fuertes (mayores al 0.8) entre la circunferencia de la cintura y el IMC, el colesterol y el LDL, junto a los valores de presión arterial sistólica y diastólica, como es esperado por sus definiciones clínicas.
+		
+		También se presentaron \textit{clustermaps} para la identificación de patrones. Luego se emplearon regresiones lineales para buscar qué pares de variables tenían una relación de este tipo, obteniendo 18 pares de variables con un $R^2$ mayor a 0.30.
+	\end{itemize}
+	
+	\item \textbf{Conjunto de datos de sujetos humanos} \verb|biosample_data.csv|\textbf{:} Fue obtenido de la base de datos BioSample de la NCBI \parencite{NCBI2017}. Luego de darle formato como archivo de extensión CSV, cuenta con 441 filas y 29 columnas. Su diccionario de datos está en la tabla \ref{tab:dict_subjects}.
+	
+	Cabe notar que se excluyeron las últimas 4 columnas del archivo original en los análisis, dado que siempre presentaban el mismo valor y no son relevantes en el marco de este proyecto, incluso si se consideraran varios estudios a la vez. Dichas variables, las cuales tampoco se persistieron en el sistema de información, son el proveedor del biomaterial, el método de aislamiento de la muestra, la población y el tejido de procedencia de los microorganismos.
+	
+	\begin{itemize}
+		\item \textbf{Perfilamiento de datos:} Se cuenta con 7 variables categóricas y 18 numéricas, algunas compartidas con el conjunto de datos anterior. Respecto al primer tipo de variables, resalta el estado cardiometabólico del sujeto, su etnia y si éste fuma. En el segundo grupo de variables destacan atributos nuevos como los MET (\textit{Metabolic Equivalent of Task}) minutos por semana y el registro de VLDL.
+		
+		\item \textbf{Calidad de datos:} Se encontraron los mismos problemas de completitud, validez y consistencia en los nombres de columnas que fueron discutidos en el conjunto de datos anterior. Respecto a las anomalías de consistencia en las filas, hay un error en el uso de mayúsculas para los valores posibles del sexo biológico.
+		
+		\item \textbf{Análisis adicionales:} Se realizó la misma clase de análisis que el conjunto de datos previo, obteniendo resultados muy similares.
+	\end{itemize}
+	
+	\item \textbf{Conjunto de datos de OTUs} \verb|microbio_selected.otus| \textbf{renombrado como} \verb|otu_data.otus| \textbf{:} Tiene el mismo origen que el primer conjunto de datos. Cuenta con 441 filas y 4738 columnas. La gran cantidad de atributos se debe a que más de 14 millones de secuencias de ADN pasaron los filtros de calidad, y fueron agrupadas en 4738 unidades taxonómicas operacionales (OTUs) delimitadas al 97\% de identidad, es decir, fueron agrupadas por su alta similitud \parencite{DelaCuestaZuluaga2018Westernization}. Su diccionario de datos se describe en la tabla \ref{tab:dict_OTUs}.
+	
+	\begin{itemize}
+		\item \textbf{Perfilamiento de datos:} Las filas representan los sujetos del estudio, mientras que las columnas muestran los OTUs considerados. De esta manera, el archivo guarda las abundancias absolutas de cada OTU para cada sujeto como una matriz de conteos.
+		
+		\item \textbf{Calidad de datos:} No se encontraron problemas. Solo es necesario recordar que es una matriz dispersa, por lo que hay una cantidad considerable de abundancias en 0.
+		
+		\item \textbf{Análisis adicionales:} Se identificaron los OTUs con mayor cantidad de microorganismos y presencia en los sujetos. De la misma manera, se encontraron los sujetos con la mayor cantidad de microbios y riqueza microbiana. 
+	\end{itemize}
+	
+	\item \textbf{Conjunto de datos de taxonomía de OTUs} \verb|microbio_selected.taxonomy| \textbf{renombrado como} \verb|otu_taxonomy.taxonomy| \textbf{:} Tiene el mismo origen que el primer conjunto de datos. Cuenta con 4738 filas y 3 columnas. Su diccionario de datos se encuentra en la tabla \ref{tab:dict_taxonomy}.
+	
+	\begin{itemize}
+		\item \textbf{Perfilamiento de datos:} Se cuenta con el identificador del OTU, su tamaño (cantidad de organismos) y una cadena de texto que representa su taxonomía (reino, filo, clase, orden, familia, género y especie).
+		
+		\item \textbf{Calidad de datos:} Hay problemas de completitud, ya que todas las observaciones cuentan con reino y filo, pero hay algunas que no cuentan con los demás atributos, por lo que se catalogan como desconocidos. En particular, la especie y el género cuentan con un porcentaje de incompletitud del 54,12 y 20,96\% respectivamente, mientras que la familia, el orden y la clase cuentan con incompletitudes menores al 8\%. 
+		
+		Esto corresponde a un comportamiento esperado, ya que la capacidad de asignar taxonomías disminuye a medida que se desciende a niveles taxonómicos más específicos. Así, este fenómeno se atribuye principalmente a las limitaciones de los métodos de secuenciación, agrupamiento y clasificación taxonómica.
+		
+		Por otro lado, la columna de taxonomía no es única, lo cual es acorde a la metodología bajo la cual se asignan las taxonomías luego de agrupar los OTUs. Esto permite registrar OTUs con tamaños y características genéticas diferentes, pero con la misma taxonomía.
+	\end{itemize}
+	
+	\item \textbf{Árbol filogenético} \verb|microbio_selected.tre| \textbf{renombrado como} \verb|tree_data.tre| \textbf{:} Tiene el mismo origen que el primer conjunto de datos. Es un archivo de texto plano con extensión .txt. Por su estructura, no es posible obtener un diccionario de datos, pero sus características principales serán descritas a continuación.
+	
+	\begin{itemize}
+		\item \textbf{Perfilamiento de datos:} Es una cadena de texto que describe el árbol filogenético de los OTUs seleccionados usando el formato Newick. Por ello, esta información fue representada mediante una estructura de datos de tipo árbol.
+		
+		\item \textbf{Calidad de datos:} No se encontraron problemas.
+		
+		\item \textbf{Análisis adicionales:} Con este conjunto de datos y la matriz de conteos se pueden obtener las beta diversidades de los sujetos. Además, se registraron ciertas características clave del árbol: 4738 hojas que corresponden directamente a los OTUs considerados, una altura aproximada de 1.3 unidades y una longitud total de ramas de 159.16 unidades. 
+	\end{itemize}
+	
+\end{enumerate}
+
+\subsection{Preparación de datos}
+
+Se manejan las anomalías identificadas en la etapa anterior. Vale aclarar que los pasos que se mencionarán más adelante fueron incorporados directamente en la preparación de datos que efectúa la aplicación web para luego poblar la base de datos. 
+
+Esta extracción y transformación de datos automatizada se hizo a través de un proceso de ETL (Extract, Transform, Load) en el \textit{backend} de la aplicación \parencite{Kimball2013}.
+
+\begin{enumerate}
+	\item \textbf{Conjuntos de datos antropométricos y de sujetos humanos:} Se les realizó el mismo preprocesamiento, puesto que comparten 20 variables y una gran cantidad de anomalías:
+	
+	\begin{enumerate}
+		\item Los valores incompletos de cada columna numérica se rellenan con el promedio, priorizando la tendencia central y considerando que en las filas con valores faltantes tiene más sentido este reemplazo que la utilización de la mediana o un valor constante.
+		
+		Esto se debe a que, según el entendimiento de datos, estas filas describen sujetos con alto riesgo cardiometabólico. De esta forma, se evitó eliminar filas incompletas y se aumenta la generalidad de los resultados, dado que los datos pueden presentar niveles moderados de incompletitud, una tendencia observada también en estudios de la misma índole.
+		
+		\item De forma similar, los valores incompletos de cada columna categórica se rellenan con el valor ``Desconocido'' (``\textit{Unknown}''), estandarizando la forma de manejar valores faltantes o desconocidos.
+		
+		\item Se hace un primer renombramiento de columnas para su posterior identificación con nombres estandarizados. Para esto, se reemplazan los espacios y guiones con guiones bajos, y luego los nombres de columna se convierten a minúscula si no se trata de una sigla, es decir, si no está completamente en mayúsculas.
+		
+		\item Se eliminan las columnas que son irrelevantes para los análisis o que están relacionadas directamente con la alimentación de los sujetos, considerando el alcance del proyecto. Así, se eliminan 8 columnas del conjunto de datos antropométricos y 5 de aquel de sujetos humanos.
+		
+		\item Se renombran nuevamente las columnas con el objetivo de facilitar su interpretación y mantener la consistencia entre los conjuntos de datos y la capa de persistencia. De esta manera, 22 columnas son reemplazadas con los nombres estandarizados del modelo multidimensional.
+		 
+		\item Se estandarizan los carácteres especiales en las columnas, con el objetivo de mejorar su presentación visual e interpretabilidad. Para esto, en la columna del rango de edad general (\verb|general_age_range|) se reemplazan los guiones bajos por guiones tradicionales. 
+		
+		\item Se convierten las columnas a su tipo de dato más descriptivo y conveniente. En específico, la columna de la presión sistólica (\verb|systolic_blood_pressure|) es convertida de número decimal (float) a número entero (int).
+		
+		\item Se hacen los reemplazos necesarios sobre los valores de 4 columnas categóricas para solventar los problemas de consistencia y validez identificados.
+		
+		\item Se enriquecen los datos por medio de la creación la columna del rango de edad en intervalos de cinco años (\verb|age_range|), a partir de la columna de edad de los sujetos (\verb|age|). Esta variable es generada tanto para el conjunto de datos antropométricos como para el de sujetos humanos.
+		
+		\item También se crea la columna del estatus socioeconómico general (\verb|socioeconomic_status|) a partir de un mapeo de la columna del estrato socioeconómico (\verb|specific_socioeconomic_status|). Dicha nueva variable categórica toma tres valores posibles (\textit{High}, \textit{Medium} y \textit{Low}) para describir un nivel adquisitivo alto, medio o bajo. Esta variable también es agregada al conjunto de datos antropométricos.
+		
+		\item A partir de los nuevos conjuntos de datos antropométricos (441 filas × 27 columnas) y de sujetos humanos (441 filas × 25 columnas), se eliminan las columnas compartidas del segundo dataset para evitar información redundante. 
+		
+		\item Se realiza una concatenación horizontal de ambos datasets, preservando la correspondencia entre los registros.
+	\end{enumerate}
+	
+	\item \textbf{Conjunto de datos de OTUs:} A pesar de que no se encontraron problemas de calidad de datos, se decide añadir un paso de procesamiento que reemplaza los valores nulos de abundancias con ceros. Esto le permite manejar exitosamente otros formatos de codificación que indiquen la ausencia de microorganismos, aumentando la robustez del \textit{pipeline}.
+	
+	\item \textbf{Conjunto de datos de taxonomía de OTUs:} Se realiza el siguiente procedimiento:
+	
+	\begin{enumerate}
+		\item A pesar de que no hay problemas de completitud en las columnas numéricas, los valores incompletos de cada columna se rellenan con la mediana, priorizando la tendencia central y colocando un paso adicional de seguridad.
+		
+		\item De forma similar, los valores incompletos de cada columna categórica se rellenan con el valor ``Desconocido'' (``\textit{Unknown}''), estandarizando la forma de manejar valores faltantes o desconocidos. Esto ocurre especialmente para las variables que modelan los taxones de bajo nivel jerárquico.
+		
+		\item Se hace un primer renombramiento de columnas para su posterior identificación con nombres estandarizados. Para esto, se reemplazan los espacios y guiones con guiones bajos, y luego los nombres de columna se convierten a minúsculas.
+		
+		\item Se renombra una columna adicional, con el objetivo de facilitar su interpretación y mantener la consistencia entre los conjuntos de datos y la capa de persistencia.
+		
+		\item Se descompone la columna que contiene la descripción taxonómica (\verb|taxonomy|), creando una columna independiente para cada categoría taxonómica (\verb|kingdom|, \verb|phylum|, \verb|class|, \verb|order|, \verb|family|, \verb|genus| y \verb|species|).
+		
+		\item Se elimina la columna de taxonomía original al ser redundante, dejando al conjunto de datos con 4738 filas y 9 columnas
+	\end{enumerate}
+	
+	\item \textbf{Árbol filogenético:} No hay cambios en el dataset al no encontrar anomalías.
+\end{enumerate}
+
+\subsection{Modelado}
+
+\subsubsection{Diseño conceptual}
+
+Se elaboró un diagrama de clases o de dominio con notación UML. Este diagrama fue útil para comprender los conceptos de negocio a modelar y sus asociaciones, lo cual posteriormente serviría de insumo durante el diseño de un modelo multidimensional para la base de datos. De esta forma, el diagrama utilizó clases de asociación, enumeraciones y composiciones.
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{figures/domain_model_UML.pdf}
+	\caption{Diagrama de dominio modelado con notación UML}
+	\label{fig:domain_model}
+\end{figure}
+
+En la figura \ref{fig:domain_model} se presenta al sujeto de estudio conectado con su lugar de origen, su información clínica y dietaria. También está relacionado a través de clases de asociación con su estudio respectivo. En dichas clases se especifica el registro de su participación, su alfa diversidad a través de tres métricas (riqueza, Índice de Shannon e Índice de Simpson) y el cálculo de su betadiversidad con respecto a los demás sujetos del estudio. Entonces, la clase \verb|BetaDiversityRegistry| tiene dos asociaciones con la clase \verb|Subject| con el fin de indicar dos métricas (Distancias UniFrac ponderadas y no ponderadas) entre pares de sujetos del mismo estudio.
+
+Cada estudio pertenece a un usuario de la aplicación, y tiene en cuenta tanto la inclusión de OTUs por parte del investigador como la presencia de microorganismos para representar la matriz de conteos original. Vale la pena señalar que para cada microorganismo se puede conocer su taxonomía. De esta forma, para cada estudio se seleccionó una cantidad de OTUs fija, la cual corresponde al número de columnas de la matriz mencionada y esto se representa en la clase de asociación \verb|SelectedOTU|. Sin embargo, solo cuando la abundancia es positiva este hecho se registra en la clase \verb|PresentOTU|. 
+
+Si bien a simple vista esta última información podría ser plasmada en una única clase de asociación similar a \verb|PresentOTU|, dicha clase tendría una enorme cantidad de instancias asociadas, ya que para cada estudio se presentarían todas las combinaciones entre sujetos y microorganismos. Por ejemplo, para el conjunto de datos seleccionado habrían más de 2 millones de objetos pertenecientes a una posible clase que conecte directamente a los sujetos y OTUs considerados. Dadas las características de dicha matriz dispersa, la gran mayoría de estos objetos solo apuntarían al sujeto y a un microorganismo considerado con una abundancia de cero, lo cual es redundante y podría concebirse de otra forma, como la que fue diagramada. Esta decisión de modelado también se justifica dada la posibilidad de incorporar metadatos adicionales (como el número de secuencias observadas), la mayor consistencia con el futuro diseño del modelo multidimensional y la no ruptura de los modelos conceptuales que representan dichas clases.
+
+\subsubsection{Modelo multidimensional}
+
+Posteriormente, se diseñó un modelo multidimensional basado en la metodología de Kimball \parencite{Kimball2013}. Por ello, se estructuró la información en tablas de hechos y dimensiones con el fin de mejorar la eficiencia de las consultas analíticas y la versatilidad de los datos. 
+
+Como puede apreciarse en la figura \ref{fig:simplified_multidimensional_model}, las dimensiones y las tablas de hechos tienen un prefijo y color distinto para mejorar su diferenciación. Este modelo tiene una estructura de copo de nieve, indicando la posibilidad de conectar dimensiones directamente sin necesitar una tabla de hechos de por medio. El modelo detallado puede ser visto en la figura \ref{fig:multidimensional_model} a modo de anexo.
+
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=\linewidth]{figures/simplified_multidimensional_model.pdf}
+	\caption{Modelo multidimensional simplificado}
+	\label{fig:simplified_multidimensional_model}
+\end{figure}
+
+\textbf{Dimensiones:}
+
+Se obtuvieron 7 dimensiones. La gran mayoría de estas tablas poseen un identificador único que se comporta como una llave subrogada. Esto evita la dependencia sobre llaves naturales, como podría ocurrir si se utilizaran los identificadores dados por los investigadores al momento de modelar las relaciones entre tablas. Además, las enumeraciones vistas como restricciones en la base de datos siempre admiten el valor ``Desconocido'' para manejar atributos opcionales en diversos tipos de estudios. Esta buena práctica evita el uso de valores nulos en variables categóricas, especialmente en tareas de visualización.
+
+\begin{itemize}
+	\item \textbf{Dimensión Sujeto} \verb|Dim_Subject|\textbf{:} Modela los sujetos que participaron en un estudio. Sus atributos son el id dado por los investigadores, la edad, el rango de edad específico, el rango de edad general, el sexo (``Femenino'', ``Masculino'' u ``Otro''), el nivel socioeconómico (``Alto'', ``Medio'' o ``Bajo''), el nivel socioeconómico específico (como el estrato socioeconómico en Colombia) y la etnia. Se relaciona con \verb|Dim_Location| para indicar el lugar de origen del sujeto.
+	
+	\item \textbf{Dimensión Ubicación} \verb|Dim_Location|\textbf{:} Modela las ubicaciones geográficas relevantes en el estudio de la microbiota. Sus atributos son el lugar, la región del país, el país, el tipo de área (``Rural'', ``Urbana'' u ``Otra''), la latitud y longitud.
+	
+	\item \textbf{Dimensión Categoría Clínica} \verb|Dim_Clinical_Category|\textbf{:} Modela las categorías clínicas con las que se puede clasificar un sujeto en función de su perfil antropométrico, su estado de salud, sus hábitos y las características de su muestra fecal. Sus atributos son la categoría de IMC (``Bajo peso'', ``Normopeso'', ``Sobrepeso'' u ``Obeso''), el estado cardiometabólico (``Sano'' o ``Anormal''), la condición de fumador y la toma de medicamentos como booleanos. También se cuenta con la consistencia de la muestra fecal (``Pulposa'', ``Normal'', ``Dura'' o ``Diarréica'') y la presencia de sangre oculta en ella.
+	
+	\item \textbf{Dimensión Estudio} \verb|Dim_Study|\textbf{:} Modela los estudios de microbiota humana. Sus atributos son el nombre y la descripción. Se relaciona con \verb|Dim_User| para indicar el creador o propietario del estudio, al igual que con \verb|Dim_Date| para indicar su fecha de inicio y terminación.
+	
+	\item \textbf{Dimensión Microorganismo} \verb|Dim_Microorganism|\textbf{:} Modela los microorganismos encontrados en el análisis de la microbiota. Sus atributos corresponden a las siete categorías taxonómicas: reino, filo, clase, orden, familia, género y especie.
+	
+	\item \textbf{Dimensión Fecha} \verb|Dim_Date|\textbf{:} Modela las fechas relevantes para los análisis. Sus atributos son el día, el mes, el nombre completo del mes y el año. Vale mencionar que el id de esta dimensión sigue el formato YYYYMMDD (año, mes y día).
+\end{itemize}
+
+Cabe aclarar que la tabla \verb|Dim_User| pertenece al modelo transaccional del sistema y realmente no forma parte del modelo multidimensional, Esto se debe a que su diseño está orientado a la gestión de autenticación y credenciales, más que a propósitos analíticos. De este modo, para modelar a los usuarios finales de la aplicación, se consideran atributos como el nombre de usuario, el \textit{hash} de la contraseña por razones de seguridad y el rol asignado (``Administrador'' o ``Usuario'').
+
+\textbf{Tablas de hechos:}
+
+Se diseñaron 6 tablas de hechos de tipo transaccional. Cinco de ellas fueron implementadas, dejando de lado aquella que se relacionaba con la información dietaria dado el alcance del proyecto y sus historias de usuario obligatorias.
+
+\begin{itemize}
+	\item \textbf{Tabla de hechos de datos clínicos} \verb|Fact_Clinical_Data|\textbf{:} Se asocia con el proceso de negocio de mediciones antropométricas, recolección de muestras fecales y de sangre. Cada fila representa los datos clínicos de un sujeto que participó en un estudio en una fecha específica. Esto abarca mediciones antropométricas, factores de estilo de vida, análisis fecales y datos de exámenes de sangre. Los datos se obtienen de la información de los sujetos entregada como metadatos. Respecto a las dimensiones, se conecta con el sujeto, su categoría clínica y la fecha de registro de la información.
+	
+	\item \textbf{Tabla de hechos de datos dietarios} \verb|Fact_Dietary_Data|\textbf{:} Se relaciona con el proceso de negocio de la realización de entrevistas sobre la ingesta de alimentos en las últimas 24 horas. Cada fila representa los datos dietarios de un sujeto que participó en un estudio en una fecha específica. Por ello, incluye información sobre la ingesta calórica, el consumo de alimentos y de nutrientes. Respecto a las dimensiones, se conecta con el sujeto y la fecha de registro de la información.
+	
+	\item \textbf{Tabla de hechos de inscripción en estudios} \verb|Fact_Study_Enrollment|\textbf{:} Se asocia con el proceso de negocio de inscripción y caracterización inicial de sujetos en un estudio. Cada fila representa la inscripción de un sujeto en un estudio en una fecha específica, incluyendo métricas como la riqueza, el Índice de Shannon e Índice de Simpson. Los datos se obtienen del registro de inscripción de participantes y de los cálculos de diversidad alfa. Respecto a las dimensiones, se conecta con el sujeto, su estudio y la fecha de inscripción.
+	
+	\item \textbf{Tabla de hechos de diversidad beta} \verb|Fact_Beta_Diversity_Registry|\textbf{:} Se asocia con el proceso de negocio de análisis de perfiles microbianos. Cada fila representa la diversidad beta entre dos sujetos que participaron en un estudio en una fecha específica, incluyendo métricas como las distancias UniFrac ponderadas y no ponderadas. Los datos se adquieren del análisis de diversidad beta, calculado a partir de la matriz de conteos de OTUs y las taxonomías correspondientes. En cuanto a las dimensiones, se enlaza con los dos sujetos analizados, su estudio respectivo y la fecha de registro de los datos.
+	
+	\item \textbf{Tabla de hechos de OTUs seleccionados} \verb|Fact_Selected_OTU|\textbf{:} Se asocia con el proceso de negocio de conteo de microorganismos. Cada fila representa un OTU que fue considerado en un estudio. En otras palabras, cada fila representa un OTU presente en la matriz de conteos de un estudio. De este modo, los datos se adquieren de la matriz de conteos que determina qué OTUs fueron analizados en un estudio específico. En cuanto a las dimensiones, se enlaza con el estudio y el microorganismo seleccionado.
+	
+	\item \textbf{Tabla de hechos de OTUs presentes} \verb|Fact_Present_OTU|\textbf{:} Se asocia con el proceso de negocio de conteo de microorganismos. Cada fila representa una abundancia presente (conteo positivo) de un microorganismo en un OTU, el cual fue encontrado en un sujeto que participó en un estudio. Los datos también se obtienen a partir de la matriz de conteos. En cuanto a las dimensiones, se enlaza con el estudio, el sujeto y el microorganismo presente.
+\end{itemize}
+
+\subsubsection{Cargue de datos}
+
+Luego de la preparación de datos y la definición del modelo multidimensional, se procede a cargar la información en las tablas definidas de la base de datos.
+
+\textbf{Cargue de datos estáticos:}
+
+Primero, se carga la información estática o simplificada para el funcionamiento adecuado del modelo multidimensional:
+
+\begin{enumerate}
+	\item Se cargan las fechas entre 1950 y 2050 en la tabla \verb|Dim_Date|, con el fin de tener una base cronológica para la información de los estudios.
+	\item Se cargan las ubicaciones relevantes del territorio colombiano en la tabla \verb|Dim_Location| a través del enriquecimiento de datos, para que puedan ser referenciadas más adelante como los lugares de residencia de los sujetos.
+	\item Se cargan todos los escenarios posibles de categorías clínicas en la tabla \verb|Dim_Clinical_Category|, con el fin de que sean referenciadas más adelante. Esta estrategia es viable ya que, al tratarse de pocas enumeraciones o valores conocidos, resulta eficiente precalcular y persistir todas las combinaciones posibles.
+	\item Se cargan dos usuarios de prueba en la tabla \verb|Dim_User|, para facilitar los primeros usos de la aplicación.
+	\item Se carga un estudio de prueba en la tabla \verb|Dim_Study|, el cual contendrá los metadatos de la investigación en cuestión y referenciará sus datos preprocesados.
+\end{enumerate}
+ 
+
+\textbf{Cargue de datos antropométricos y de sujetos humanos:}
+
+A partir del dataset resultante de procesar los conjuntos de datos antropométricos y de sujetos humanos, se efectúa el siguiente procedimiento:
+
+\begin{enumerate}
+	\item Se cargan los sujetos humanos en la tabla \verb|Dim_Subject|, apoyándose de las ubicaciones existentes en \verb|Dim_Location|.
+	\item Se cargan las relaciones de cada sujeto humano con su estudio correspondiente en la tabla \verb|Fact_Study_Enrollment|, teniendo en cuenta la información de \verb|Dim_Study| y \verb|Dim_Subject|.
+	\item Se cargan los datos clínicos en la tabla \verb|Fact_Clinical_Data|, sustentándose en la información de \verb|Dim_Study|, \verb|Dim_Subject| y \verb|Dim_Clinical_Category|.
+\end{enumerate}
+
+\textbf{Cargue de datos de OTUs y sus taxonomías:}
+
+Después de cargar la información de los sujetos de investigación, es posible incorporar y referenciar los datos de los microorganismos estudiados:
+
+\begin{enumerate}
+	\item A partir del conjunto de datos de taxonomías, los microorganismos únicos identificados son cargados en la tabla \verb|Dim_Microorganism|.
+	\item Nuevamente desde el conjunto de datos de taxonomías, se cargan las relaciones de cada microorganismo con su estudio correspondiente en la tabla \verb|Fact_Selected_OTU|, basándose en la información de \verb|Dim_Study| y \verb|Dim_Microorganism|.
+	\item Partiendo de la matriz de OTUs, en la tabla \verb|Fact_Present_OTU| se carga la información y las relaciones correspondientes de cada microorganismo con abundancia mayor a 0, apoyándose de los datos de \verb|Dim_Study|, \verb|Dim_Microorganism| y \verb|Dim_Subject|.
+	\item Con la matriz de OTUs también se cargan las métricas de alfa diversidad a la tabla  \verb|Fact_Study_Enrollment|. Para ello, se actualizan los registros existentes mediante el cálculo e incorporación de dichas métricas.
+	\item Se cargan las métricas de beta diversidades a la tabla \verb|Fact_Beta_Diversity_Registry|, partiendo de la información de \verb|Dim_Study| y los pares de sujetos en \verb|Dim_Subject|. Para obtener estas métricas, se crea una estructura de datos con las beta diversidades utilizando las funcionalidades de la librería de \textcite{Pardo2025}. Así, como entradas para el cálculo de las distancias UniFrac ponderadas y no ponderadas, se emplea el conjunto de datos de OTUs preprocesado junto con el árbol filogenético.
+\end{enumerate}
+
+\subsubsection{Preselección de las visualizaciones}
+
+En primer lugar, se extrajo la mayor variedad de visualizaciones que fueran aptas para ser incluidas en tableros de control de exploración de datos bajo cinco categorías complementarias, a saber, la calidad de datos, el análisis demográfico, el análisis clínico, la caracterización microbiana y la dieta.
+
+A continuación, se precisarán las medidas, métricas, variables y los tipos de gráficos candidatos para esta etapa:
+
+\begin{enumerate}
+	\item \textbf{Calidad de datos}
+	
+	Es útil para mostrar el perfilamiento de datos de forma automática, al igual que ir revelando una vista previa de los pasos de preparación de datos seleccionados. 
+	
+	Cabe notar que la siguiente mención de medidas y visualizaciones está inspirada en los Flows y pasos del servicio Dataprep ofrecido por Alteryx Designer Cloud (Trifacta) en la plataforma Google Cloud. Este producto \textit{low-code} facilita la construcción de \textit{pipelines} a través de una interfaz gráfica \textit{drag-and-drop} intuitiva que permite interactuar en tiempo real con los datos \parencite{Alteryx2021}.
+	
+	\textbf{Medidas e información adicional:} Por parte del perfilamiento, para los archivos estructurados es pertinente mostrar o facilitar la visualización de: 
+	
+	\begin{itemize}
+		\item Cantidad de filas y columnas.
+		\item Vista previa de las filas.
+		\item Tipo de dato de cada columna.
+		\item El rango de cada variable.
+		\item Las medidas de tendencia central de cada columna.
+		\item La moda de cada columna.
+	\end{itemize} 
+	
+	Por parte de la calidad de datos, se puede representar:
+	
+	\begin{itemize}
+		\item La completitud, como el conteo y/o porcentaje de valores no nulos para cada columna.
+		\item La unicidad, como el conteo, porcentaje y/o el detalle de las filas duplicadas y valores repetidos para cada columna.
+		\item La validez, con el detalle de los \textit{outliers} y de los valores incompatibles con el tipo de dato identificado. 
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se proponen los siguientes:
+	
+	\begin{itemize}
+		\item Tarjetas de datos o números, las cuales resaltan las medidas más relevantes de un conjunto de datos, como la cantidad de filas y columnas.
+		\item Diagramas de barras simples, cuando se tiene una variable numérica y una categórica. Son especialmente útiles para mostrar los conteos de valores únicos y el top de valores en el caso de las variables categóricas, o para informar la cantidad de filas por cada columna con problemas de calidad de datos.
+		\item Diagramas de caja, cuando se tiene una variable numérica y opcionalmente una categórica. Son útiles para ver la descripción estadística de diferentes columnas numéricas a la vez (mínimo, máximo, cuartiles, \textit{outliers}, entre otros), o de una misma variable numérica segmentada por otra categórica.
+		\item Histogramas, cuando se tiene una variable numérica. Pueden ser usados para ver detalladamente la distribución de una columna y los rangos en los que se concentra.
+		\item Tablas descriptivas, como la vista previa, las estadísticas de una columna, junto con los conteos, porcentajes y detalles de la calidad de datos.
+	\end{itemize}
+	
+	\item \textbf{Análisis demográfico}
+	
+	En este análisis destacan las variables mayoritariamente categóricas que describen los perfiles socioeconómicos y demográficos de los sujetos. Es muy útil para relacionar los factores tanto internos como externos del individuo con su composición microbiana y estado de salud.
+	
+	\textbf{Variables:} Destaca esta información de los sujetos: 
+	
+	\begin{itemize}
+		\item Edad y/o rango de edad.
+		\item Sexo biológico.
+		\item Estatus o estrato socioeconómico.
+		\item Grupo étnico.
+		\item Lugar de residencia como localización geográfica.
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se proponen los siguientes según su enfoque:
+	
+	\begin{itemize}
+		\item Datos geográficos
+			\begin{itemize}
+				\item Mapas de marcadores para mostrar localizaciones específicas e información asociada. Cuando esta información es de carácter cuantitativo, se puede enriquecer la gráfica a forma de diagrama de burbujas.
+				\item Mapas coropléticos a partir de una variable cuantitativa de interés.
+			\end{itemize}
+		\item Relaciones parte - todo
+			\begin{itemize}
+				\item Diagramas de waffle, los cuales son conocidos por su precisión en el análisis demográfico, ya que su cuadrícula de bloques facilita la cuantificación y comparación visual de segmentos poblacionales.
+				\item Treemaps, los cuales pueden representar múltiples categorías a la vez y soportar jerarquías sin perder legibilidad.
+				\item Diagramas de torta, incluidos por su alta familiaridad para el usuario final y la optimización del espacio, a pesar de sus limitaciones para mostrar múltiples categorías y la dificultad natural para interpretar datos basados en ángulos \parencite{Munzner2014}.
+			\end{itemize}
+		\item Otras necesidades
+			\begin{itemize}
+				\item Tarjetas de datos o números, las cuales resaltan las medidas o métricas más relevantes de una población, como la cantidad de sujetos.
+				\item Diagramas de barras, para visualizar la cantidad de sujetos que comparten una característica.
+				\item Diagramas de barras agrupadas, para comparar una variable cuantitativa dadas dos categóricas, lo cual puede ser útil para análisis demográficos por la naturaleza de estos datos.
+				\item Histogramas, para variables cuantitativas como la edad.
+				\item Pirámides de población, siendo esta una forma clásica de analizar la edad y el sexo biológico de forma conjunta, obteniendo \textit{insights} a partir de su forma.
+			\end{itemize}
+	\end{itemize}
+	
+	\item \textbf{Análisis clínico}
+	
+	Estos análisis son de vital importancia, ya que abren la puerta a nuevas hipótesis y preguntas sobre las asociaciones entre la microbiota y la salud humana. Por ello, la selección de las siguientes visualizaciones se basa en su amplia utilización dentro de artículos científicos relacionados con estos campos de estudio, como los de \textcite{DeLaCuestaZuluaga2023}.
+	
+	\textbf{Medidas y variables:} En este tipo de análisis resulta fundamental agrupar muestras e individuos por ciertas variables categóricas, como:
+	
+	\begin{itemize}
+		\item Categoría de IMC.
+		\item Grupo según riesgo cardiometabólico.
+		\item Ser o no fumador activo.
+		\item Toma de antibióticos o medicinas.
+		\item Consistencia fecal de la muestra.
+		\item Presencia de sangre oculta en la muestra.
+	\end{itemize} 
+	
+	Esto suele hacerse para comparar las distribuciones o comportamiento de otras medidas clínicas al segmentar, como las mediciones antropométricas y los resultados de los exámenes clínicos.
+	
+	\textbf{Gráficos:} Estos son los candidatos:
+	
+	\begin{itemize}
+		\item Diagramas de dispersión, los cuales relacionan dos variables numéricas para cada sujeto. Pueden ser complementados con líneas de tendencia y codificación de color según la categoría.
+		\item Diagramas de barras agrupadas para comparar una variable cuantitativa dadas dos categóricas. Este diseño es ideal cuando una de ellas es binaria o tiene pocas categorías, como en el caso del estado cardiometabólico.
+		\item Mapas de calor para correlaciones entre variables clínicas y de diversidad microbiana. Existen investigaciones como la de \textcite{DeLaCuestaZuluaga2023} que también utilizan estas visualizaciones para mostrar OTUs y otras variables de genómica funcional, como la asignación de módulos KEGG a las muestras.
+		\item Gráficos de coeficientes (\textit{coefficient plots}) para la presentación de los modelos estadísticos. Tiene la estructura de un diagrama de puntos y bigotes (\textit{dot-and-whisker plot}), y permite representar los coeficientes de las regresiones lineales junto a sus respectivos intervalos de confianza.
+		\item Gráficos por pares (\textit{pair plots}) para el análisis explotario entre pares de variables. Pueden estar codificados con colores según la categoría.
+		\item Diagramas de violín para modelar la distribución de los datos junto a su densidad de probabilidad, enriqueciendo la información de los diagramas de caja.
+		\item Tablas para visualizar ANOVAS y PERMANOVAS, que como en el estudio de \textcite{GuzmanCastaneda2020} incluyen p-values y q-values para cada variable de interés.
+	\end{itemize}
+	
+	\item \textbf{Caracterización microbiana}
+	
+	Este tipo de análisis se enfoca en la microbiota, para posteriormente hacer comparaciones y enriquecimiento de datos a partir de los metadatos recolectados.
+	
+	\textbf{Métricas:} Destacan las métricas que cuantifican la diversidad de las comunidades microbianas: 
+	
+	\begin{itemize}
+		\item \textbf{Alfa diversidad:} De acuerdo con \textcite{Lynch2021}, es la variedad de microorganismos dentro de una sola muestra. Puede ser cuantificada mediante:
+		\begin{itemize}
+			\item Riqueza, es decir la cantidad de OTUs o taxones encontrados.
+			\item Índice de Shannon.
+			\item Índice de Simpson.
+		\end{itemize}
+	
+		\item \textbf{Beta diversidad:} Según \textcite{Lynch2021Beta}, es la variedad de microorganismos entre muestras, grupos o entornos. Puede ser cuantificada a través de:
+		\begin{itemize}
+			\item Disimilitud de Bray-Curtis.
+			\item Distancias UniFrac ponderadas y no ponderadas.
+			\item Distancia Aitchison, la cual tiene en cuenta el correcto manejo estadístico de datos composicionales.
+		\end{itemize}
+	\end{itemize}
+	
+	\textbf{Gráficos:} Estos son los candidatos:
+	
+	\begin{itemize}
+		\item Alfa diversidades
+		\begin{itemize}
+			\item Curvas de rarefacción, dispuestas en diagramas de líneas.
+			\item Diagramas de caja o de violín para comparaciones entre grupos.
+			\item Tarjetas de datos o números para mostrar las cifras exactas.
+		\end{itemize}
+		
+		\item Beta diversidades
+		\begin{itemize}
+			\item Mapas de calor con dendrogramas para representar las distancias calculadas y agrupar microorganismos por similitud.
+			\item Diagramas de dispersión para representar escalamientos multidimensionales, como el PCA (\textit{Principal Component Analysis}) y el PCoA (\textit{Principal Coordinates Analysis}). 
+			\item \textit{Biplots}, los cuales incorporan vectores sobre el gráfico anterior con el fin de indicar la influencia y la dirección de las variables originales sobre el ordenamiento de las muestras.
+		\end{itemize}
+		
+		\item Perfiles taxonómicos
+		\begin{itemize}
+			\item Gráficos de barras apiladas de porcentajes, para ver la composición taxonómica de cada muestra o grupo de muestras.
+			\item Diagramas de caja, para representar las abundancias de cada taxón a lo largo de las muestras.
+			\item Histogramas, para representar la abundancia de un taxón específico en las muestras.
+		\end{itemize}
+		
+		\item Otros gráficos, tomados de los métodos de visualización de datos metagenómicos de \textcite{Sudarikov2017}.
+		\begin{itemize}
+			\item \textit{Clustermaps} para visualizar agrupamientos jerárquicos.
+			\item Diagramas de cuerdas para las co-ocurrencias de taxones.
+			\item Árboles filogenéticos, que también pueden estar en disposición circular.
+			\item Diagramas de Sankey, para evidenciar el flujo y la jerarquía de la clasificación taxonómica de los microorganismos.
+		\end{itemize}
+	\end{itemize}
+	
+	\item \textbf{Caracterización de la dieta}
+	
+	Es valiosa para medir los hábitos de los sujetos en materia de alimentación, más allá de su actividad física, consumo de tabaco y de medicamentos. Su incorporación podría traer \textit{insights} adicionales sobre la asociación de la dieta habitual de las personas con la composición de su microbiota. Toda esta investigación y fuentes de datos se presentan en el artículo de \textcite{GarciaVega2020}.
+	
+	\textbf{Medidas:} Para cada individuo, se cuenta con:
+	
+	\begin{itemize}
+		\item Ingesta diaria de calorías.
+		\item Cuantificación de la ingesta de diferentes grupos alimenticios (lácteos, carnes, granos, frutas, vegetales, cereales, entre otros).
+		\item Cuantificación de la ingesta de macronutrientes (carbohidratos, grasas y proteínas).
+		\item Cuantificación de la ingesta de vitaminas como micronutrientes (A, B1, B2, B3, B5, B6, B9, B12 y C).
+		\item Cuantificación de la ingesta de minerales como micronutrientes (Ca, P, Fe, Na, K, Mg, Zn, Cu y Mn).
+	\end{itemize}
+	
+	\textbf{Métricas:} Se utilizaron dos índices para cuantificar la buena alimentación de los sujetos:
+	
+	\begin{itemize}
+		\item Puntaje del \textit{Healthy Eating Index} (HEI) para una versión del año 2015.
+		\item Puntaje según las Guías Alimentarias Basadas en Alimentos (GABA) de Colombia.
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se proponen los siguientes:
+	
+	\begin{itemize}
+		\item Tarjetas de datos o números, las cuales resaltan las medidas o índices más relevantes de las muestras.
+		\item Diagramas de barras, para comparar la frecuencia de consumo de diferentes tipos de alimentos.
+		\item Diagramas de barras apiladas o agrupadas, para mostrar los tipos de alimentos consumidos por cada muestra o grupo de muestras.
+		\item Diagramas de radar, para generar perfiles de consumo de alimentos.
+		\item Mapas de calor de correlaciones entre tipos de alimentos, como aquel incluido en el artículo mencionado.
+		\item \textit{Biplots}, con el fin de visualizar la relación entre muestras y grupos alimentarios a partir de PCAs.
+	\end{itemize}
+	
+\end{enumerate}
+
+\subsubsection{Selección final de las visualizaciones}
+
+Posteriormente, se seleccionó un subconjunto de estas visualizaciones para ser implementadas según su relevancia y factibilidad técnica, dejando al resto de ellas como trabajo futuro o recomendaciones a partir del estado del arte. Por ello, esta sección contempla las funcionalidades de Plotly como la tecnología escogida para la visualización de datos.
+
+Estas son las medidas, métricas, variables y los tipos de gráficos considerados en la aplicación:
+
+\begin{enumerate}
+	\item \textbf{Análisis demográfico}
+	
+	\textbf{Variables:} Se modelaron todas las que fueron preseleccionadas, dada su disponibilidad en las fuentes de datos y utilización relevante:
+	
+	\begin{itemize}
+		\item Edad.
+		\item Rangos de edad específicos y generales.
+		\item Sexo biológico.
+		\item Estatus y estrato socioeconómico.
+		\item Grupo étnico.
+		\item Lugar de residencia como localización geográfica.
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se implementaron los siguientes:
+	
+	\begin{itemize}
+		\item \textbf{Mapa geográfico de burbujas}: A partir de los datos geográficos, se decidió utilizar este tipo de gráfico para representar de forma estándar el lugar de residencia de los sujetos y, mediante el tamaño de cada burbuja, visualizar la cantidad o proporción de individuos en cada ubicación. Se desarrolló fácilmente con el componente \textit{scattermap} de Plotly, cuya integración con la librería MapLibre permite satisfacer las especificaciones anteriores.
+		
+		\item \textbf{Pirámide de población}: Se seleccionó por ser una forma estándar y enriquecida de visualizar la edad y el sexo biológico a la vez, considerando también el perfil del usuario final.
+		
+		\item \textbf{Diagrama de barras}: Este gráfico tradicional permite ver la cantidad de individuos que comparten una misma característica demográfica o clínica, facilitando la segmentación y la exploración de estas tendencias, como ocurre en el artículo de \textcite{DeLaCuestaZuluaga2023}. Además, su viabilidad técnica es muy alta entre diferentes herramientas de visualización. 
+		
+		\item \textbf{Diagrama de torta}: Respecto a las relaciones parte - todo, se optó por este tipo de gráfico dada su familiaridad con el usuario final, su optimización del espacio y la gran cantidad de variables categóricas tanto clínicas como demográficas que podrían apoyarse de ese diseño. Una razón adicional es su factibilidad técnica, puesto que otras alternativas (como los diagramas de waffle o \textit{treemaps}) carecen de soporte nativo o presentan una mayor complejidad de implementación, considerando que se trata de una primera iteración.
+	\end{itemize}
+	
+	\item \textbf{Análisis clínico}
+	
+	\textbf{Medidas y variables:} Se modelaron todas aquellas que fueron preseleccionadas, teniendo en cuenta su disponibilidad en las fuentes de datos y su relevancia dado el enfoque del producto:
+	
+	\begin{itemize}
+		\item Categoría de IMC.
+		\item Grupo según riesgo cardiometabólico.
+		\item Ser o no fumador activo.
+		\item Toma de medicinas.
+		\item Consistencia fecal de la muestra.
+		\item Presencia de sangre oculta en la muestra.
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se incluyeron los siguientes:
+	
+	\begin{itemize}
+		\item \textbf{Diagrama de torta}: Compartido con el análisis demográfico mencionado anteriormente.
+		\item \textbf{Diagrama de dispersión}: Se eligió para conocer las relaciones entre variables numéricas, apoyándose del uso de color para una variable categórica adicional de carácter demográfico o clínico. Además, es una visualización predominante en la exploración de datos y generación de resultados, estando presente en artículos como los de \textcite{DeLaCuestaZuluaga2019AgeSex} y \textcite{DeLaCuestaZuluaga2023}.
+		\item \textbf{Mapa de calor de correlaciones}: Se seleccionó para validar comportamientos y encontrar clústeres al cruzar variables clínicas y de diversidad microbiana. Esta visualización es estándar en la exploración de datos, y está presente en las investigaciones de \textcite{GarciaVega2020} y \textcite{DeLaCuestaZuluaga2023} para requerimientos de visualización similares.
+	\end{itemize}
+	
+	\item \textbf{Caracterización microbiana}
+	
+	\textbf{Métricas:} Resaltan las métricas que cuantifican la diversidad de las comunidades microbianas: 
+	
+	\begin{itemize}
+		\item \textbf{Alfa diversidad:} Se incluyeron todas sus métricas, dado su cálculo sencillo a través de librerías estándar de microbiología:
+		\begin{itemize}
+			\item Riqueza.
+			\item Índice de Shannon.
+			\item Índice de Simpson.
+		\end{itemize}
+		
+		\item \textbf{Beta diversidad:} Se incluyeron solamente las distancias UniFrac ponderadas y no ponderadas, las cuales fueron empleadas en investigaciones como las de \textcite{GuzmanCastaneda2020}. Para el cálculo, hubo apoyo sobre las funcionalidades existentes en el trabajo conjunto con \textcite{Pardo2025}.
+	\end{itemize}
+	
+	\textbf{Gráficos:} Se seleccionaron los siguientes:
+	
+	\begin{itemize}
+		\item \textbf{Diagrama de caja:} Este gráfico con enfoque estadístico es útil para realizar comparaciones de una variable cuantitativa, como la edad relativa de la microbiota, entre grupos o categorías, tal como sucede en el artículo de \textcite{DeLaCuestaZuluaga2019AgeSex}. Se decidió utilizar para las alfa diversidades, cuyas métricas son convenientemente diferenciadas según las variables categóricas de interés.
+		
+		\item \textbf{Diagrama de barras ordenado}: Teniendo en cuenta la intención de conocer los perfiles taxonómicos de los sujetos y la necesidad en diferentes investigaciones de identificar los taxones más relevantes al estudiar la salud humana, se decidió implementar este gráfico con el fin obtener los rankings para cada categoría taxonómica. Los hallazgos de este tipo de visualización luego pueden justificar la necesidad de gráficos más complejos, como los árboles filogenéticos, considerando la disponibilidad de datos enriquecidos de microorganismos.
+		
+		\item \textbf{Diagrama de dispersión}: Las beta diversidades suelen visualizarse en este tipo de gráficos, partiendo de PCAs o PCoAs sobre distancias UniFrac, como se puede evidenciar en los artículos de \textcite{Escobar2014} y \textcite{DelaCuestaZuluaga2018Westernization}.
+	\end{itemize}
+	
+\end{enumerate}
+
+\subsubsection{Arquitectura de software}
+
+Se decidió diseñar la arquitectura de la solución con el fin de mejorar la mantenibilidad del producto y respetar los principios SOLID. En especial, resultan relevantes el principio de responsabilidad única y el principio de Cerrado/Abierto, ya que permiten delimitar los componentes conceptuales y anticipar el cambio \parencite{Robert2003}. Para ello, se optó por seguir el patrón de arquitectura MVC (Modelo-Vista-Controlador), en el cual no hay interacción directa entre la vista y el modelo \parencite{Fowler2002}. Dicho patrón es conveniente para separar la interfaz gráfica, la orquestación del flujo y la lógica analítica en aplicaciones web. 
+
+También se utilizan conceptos de \textit{Clean Architecture} para que dicha lógica de control no dependa de los detalles técnicos. Esto crea subcapas más granulares como las entidades que reflejan el modelo multidimensional, los repositorios para la abstracción de la persistencia y los servicios para el manejo de la lógica de la aplicación \parencite{Robert2017}. Esto se complementó con el uso de estilos arquitectónicos, como \textit{Pipes and Filters} para el componente de ETL y \textit{Client-Server} para la dinámica web tradicional \parencite{Buschmann1996}.
+
+De este modo, la aplicación está dividida en dos proyectos, uno de \textit{frontend} y otro de \textit{backend}. A continuación se detallarán las capas y los componentes presentes en la figura \ref{fig:architecture}:
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=\linewidth]{figures/architecture.pdf}
+	\caption{Diagrama de los componentes de la arquitectura}
+	\label{fig:architecture}
+\end{figure}
+
+\textbf{Frontend:} Su única capa, la vista, contiene a los componentes gráficos del frontend, tales como los botones, los  selectores y los diagramas de los tableros de control. También incluye a los servicios del API, los cuales se encargan de hacer peticiones HTTP a los endpoints provistos por el backend, y posteriormente transferir la información actualizada a los componentes gráficos anteriormente mencionados.
+
+\textbf{Backend:} Cuenta con siete capas, basándose en los conceptos de Clean Architecture \parencite{Robert2017} y los pasos del ETL \parencite{Kimball2013}:
+
+\begin{itemize}
+	\item \textbf{Controladores:} Es la capa más externa, y sus funciones son recibir las solicitudes de los clientes \textit{frontend} a través de los \textit{endpoints}, invocar a los servicios apropiados y devolver las respuestas correspondientes. En particular, sus rutas están divididas en el manejo de usuarios, los gráficos y la configuración de la base de datos.
+	
+	\item \textbf{Servicios:} Contienen la lógica de negocio, las validaciones y la orquestación de flujos de trabajo. Disponen de los servicios del dominio, los cuales manejan los usuarios, las consultas sobre los sujetos (Anthro), las consultas sobre la microbiota (OTU) y el acceso a las variables numéricas y categóricas del modelo multidimensional. Asimismo, hay servicios de infraestructura, los cuales se enfocan en invocar tareas específicas de la base de datos y configurar las variables de entorno. En este caso, no solo se comunican con los repositorios, sino que también se encargan de invocar funcionalidades de extracción y procesamiento de datos cuando es necesario.
+	
+	\item \textbf{Repositorios:} Sirven como una capa de abstracción sobre las fuentes de datos, proveyendo una API clara para manipular y acceder a la información del modelo multidimensional. Aquí es donde se definen las consultas, inserciones, actualizaciones y eliminaciones sobre la base de datos relacional. De esta forma, hay repositorios para las consultas sobre los sujetos (Anthro), las consultas sobre la microbiota (OTU) y para las entidades por sí mismas.
+	
+	\item \textbf{Entidades:} Representan los conceptos del sistema de información, por lo que definen los atributos asociados a las dimensiones y tablas de hechos del modelo multidimensional. Aunque incorporan comportamientos y restricciones, estas entidades se usan principalmente como modelos del ORM, permitiendo el mapeo entre los objetos del dominio y las tablas de la persistencia.
+	
+	\item \textbf{Persistencia:} Garantiza la gestión consistente y confiable de la información durante las operaciones de almacenamiento y consulta. Por ello, cuenta con un módulo de configuración y la base de datos relacional propiamente dicha, en la cual se materializa el esquema.
+	
+	\item \textbf{Extracción y procesamiento de datos:} Primero, se encarga de extraer los datos de los datasets guardados como archivos. Posteriormente, realiza todo el proceso de preparación y limpieza de datos como se detalló anteriormente. Se divide para especializarse en las fuentes de datos de los sujetos (Anthro) o de los microorganismos (OTU).
+	
+	\item \textbf{Carga de datos:} Se encarga de cargar masivamente los datos ya procesados a la base de datos, a través de los repositorios y las entidades. Nuevamente se especializa para los datos de los sujetos (Anthro) y de los microorganismos (OTU). Adicionalmente, hay un componente de carga de población inicial enfocado en los datos relativamente estáticos del modelo, que pueden ser estructurales o de prueba. Esto ocurre para los usuarios de prueba del sistema, las dimensiones temporales y otros datos necesarios para el correcto funcionamiento o fácil inicialización del esquema multidimensional.
+\end{itemize}
+
+\subsubsection{Selección de tecnologías}
+
+El desarrollo del \textit{frontend} se llevó a cabo utilizando la librería React como fundamento para la construcción de una interfaz gráfica interactiva y dinámica. Se empleó el framework React Router para la gestión de rutas en la aplicación, agilizando la navegación entre vistas \parencite{Shopify2020}. Como \textit{build tool} se utilizó Vite, que permite una experiencia de desarrollo web rápida y moderna \parencite{Vite2024}. En cuanto al sistema de diseño, se incorporó Tailwind CSS \parencite{Tailwind2017} junto con los componentes preconstruidos de Shadcn/UI \parencite{Shadcn2023} para garantizar una interfaz con colores coherentes, accesible y visualmente atractiva. Además, la visualización de datos se implementó con Plotly.js a través de la librería react-plotly.js \parencite{PlotlyJs2020}, lo que permitió la generación de gráficos dinámicos. De este modo, la mayor parte del código del \textit{frontend} se desarrolló en TypeScript, un lenguaje con tipado estático que contribuye al manejo y validación de tipos de datos.
+
+Para el \textit{backend}, se eligió el framework FastAPI \parencite{FastAPI2024}, orientado al desarrollo de APIs web modernas y de alto rendimiento. Además. la interacción con la base de datos se gestionó mediante SQLModel, una herramienta altamente compatible con FastAPI que combina las funcionalidades de Pydantic (para validación de datos) y SQLAlchemy (como ORM) \parencite{SQLModel2021}. Esto permitió una definición clara de los modelos y entidades, además de una integración efectiva con la base de datos. Siguiendo esta lógica, la base de datos relacional utilizada fue PostgreSQL, una opción \textit{open source}, robusta y altamente escalable para entornos de producción, reconocida por su estricto cumplimiento de los estándares SQL \parencite{Postgres2020}. 
+
+Teniendo en cuenta las tecnologías principales del \textit{backend}, se hará enfásis en las herramientas específicas. Entonces, el manejo de variables de entorno se realizó con dotenv. Adicionalmente, se integraron librerías bioinformáticas como biopython, la cual permitió reconstruir árboles filogenéticos para la fase de entendimiento de datos. También se utilizó una librería desarrollada como parte de un proyecto de grado concurrente, denominada anbiopy, que encapsula funcionalidades de SciPy, scikit-learn, Statsmodels y scikit-bio, facilitando así tareas recurrentes de análisis de microbiota en presencia de metadatos \parencite{Pardo2025}. En cuanto a la seguridad, se empleó argon2-cffi, una implementación del algoritmo Argon2 para el \textit{hashing} de contraseñas, junto con python-jose[cryptography] para la generación y validación de tokens JWT. Así, el lenguaje de programación utilizado en el \textit{backend} fue Python, el cual posibilita la integración de tareas de analítica de datos y desarrollo web.
+
+Para el procesamiento de datos, se utilizaron múltiples herramientas del ecosistema Python. De esta manera, se empleó Numpy para operaciones con matrices, vectores y números. La lectura de archivos y las tareas de \textit{data wrangling} fueron realizadas con Pandas y sus DataFrames. Para el manejo de notebooks se hizo uso de ipykernel (un entorno de ejecución para Jupyter Notebook), y para la visualización de datos se integraron las librerías Matplotlib y Seaborn. Durante la etapa de entendimiento de datos también se utilizó scikit-learn en tareas de escalamiento de datos y regresión lineal, al igual que Tabulate para la impresión de tablas en texto plano.
+
+Por último, para la automatización del despliegue se propone la utilización de Docker como la plataforma que gestiona los contenedores de software. Cabe resaltar que la contenerización es más crítica en el \textit{backend}, dado que algunas librerías, especialmente aquellas de bioinformática, hacen uso de otras librerías especializadas que no suelen estar por defecto al ser herramientas de desarrollo, como las de C++ \parencite{VisualStudio2018}. Esta acción también se vuelve necesaria en esta parte de la aplicación dada su mayor complejidad, la considerable cantidad de dependencias y la sensibilidad propia de la instalación.
+
+\subsubsection{Manejo del repositorio}
+
+Se adoptaron buenas prácticas para el manejo del repositorio de código de GitHub. En primer lugar, se optó por manejar un monorepo, es decir, un repositorio con control de versiones que contiene varios proyectos relacionados. En particular, el monorepo desarrollado incluye la aplicación web, la aplicación que dispone la API y la documentación ajena al código. Su utilización se justifica por la facilidad de hacer cambios de gran escala en ambas aplicaciones a la hora de implementar nuevas funcionalidades, la obtención de un proceso de despliegue unificado y un mayor control de la consistencia en materia de implementación. No obstante, con este acercamiento hay retos en materia del buen mantenimiento de la rama principal, el volumen de los metadatos del versionamiento y la comunicación de los cambios realizados, incluso en presencia de un único desarrollador \parencite{Fernandez2024}.
+
+Para abordar estos retos y seguir buenas prácticas de Git, se utilizó la metodología GitFlow basada en dos ramas principales (``main'' para producción y ``develop'' como rama de integración) junto a ramas auxiliares para funcionalidades y correcciones \parencite{Atlassian2014}. De esta forma, se creó una rama por cada funcionalidad o grupo de funcionalidades complementarias, haciendo commits regulares, con prefijos adecuados y nombres descriptivos. Estas ramas luego fueron incorporadas a la rama ``develop'' a través de Pull Requests con Squash and Merge, con el fin de generar pocos commits significativos. Es decir, cada commit hacía alusión únicamente a una funcionalidad, facilitando el seguimiento de los avances en el desarrollo y la posibilidad de revertir cambios. \parencite{GitHub2020}.
+
+Cuando se alcanzaban hitos en la implementación, se hacían Pull Requests desde ``develop'' hacia ``main'', la rama principal. Posterior a esto, se publicaba un release y se etiquetaba la versión siguiendo el versionamiento semántico recomendado por la plataforma \parencite{Semantic2013}. Esto facilitó el acceso y consulta de versiones estables de la aplicación, siendo coherente con la forma de presentar cambios en entornos productivos.
+
+Los cinco releases del proyecto, cada uno asociado a un tag del mismo nombre, incluyeron las siguientes mejoras:
+
+\textbf{ve0.1.0:} Corresponde a un pre-release, es decir, que esta versión no está prevista para un uso en producción. Esta primera versión funcional muestra un tablero de control con tres pestañas (información demográfica, clínica y de microorganismos), cada una con algunos gráficos que permiten la selección de variables de interés. Por parte del backend, la API tiene tres endpoints principales, donde cada uno brinda toda la información de una pestaña. Cabe notar que la información es leída directamente de los archivos y convertida a DataFrames, desde los cuales se hacen las consultas.
+
+\textbf{ve0.2.0:} También es un pre-release. En esta versión la preparación de datos es robustecida, mientras que la API es capaz de enviar los datos respectivos de cada gráfico a través de un único endpoint generalizado, mejorando el tiempo de respuesta percibido por el usuario. Asimismo, hay un endpoint complementario que envía la información adicional de cada gráfico, como el título, la cantidad de variables de interés que debe recibir y las variables admitidas para las consultas. Con estas mejoras, ahora cada gráfico en el frontend puede recibir 0, 1, 3 o múltiples variables de interés para ajustar su visualización, facilitando así los análisis comparativos del investigador.
+
+\textbf{v0.3.0:} Este release incorpora el sistema de información y la base de datos. Para lograr eso, la capa de procesamiento de datos lee los archivos y convierte sus datos en DataFrames. Posteriormente, la capa de ingestión usa esta información para poblar la base de datos. De allí en adelante, toda la información requerida por los diagramas es obtenida mediante consultas SQL y transformada a un formato JSON, el cual es conveniente para su posterior representación gráfica en el frontend.
+
+\textbf{v0.3.1:} Se salda la deuda técnica de releases anteriores, al solucionar \textit{bugs}, añadir documentación del código y mejorar la apariencia del producto de datos. Entre estos cambios, sobresale la incorporación de un gráfico PCoA generado a partir de la librería del proyecto de grado paralelo, también vinculado al estudio de la microbiota. Este aspecto era fundamental para el cliente, ya que él buscaba una conexión explícita entre ambos trabajos. Otro cambio de suma importancia es la adecuación de la aplicación a la arquitectura anteriormente descrita, por lo que múltiples paquetes y archivos fueron creados o modificados para tal fin.
+
+\textbf{v0.3.2:} Se incorporan las funcionalidades relacionadas al inicio y cierre de sesión, por lo que se vuelve necesario el manejo de usuarios y su autenticación mediante tokens JWT. Otra mejora a la seguridad fue el \textit{hashing} de contraseñas antes de ser persistidas en la base de datos y el manejo de permisos dependiendo del rol del usuario. Con esta base, se optimizó la presentación del producto, los notebooks de exploración de datos y los entregables finales adjuntos.
+
+\textbf{v0.3.3:} En este último release se incluyen las últimas modificaciones y las sugerencias después de la última reunión con el cliente. Por ello, se refinan los READMEs de ejecución de la aplicación, la preparación de datos y todos los entregables finales requeridos por la universidad. También se hacen los cambios necesarios para la contenerización de la aplicación, con el fin de que pueda ser desplegada en servidores de producción.
+
+\subsection{Evaluación del modelo}
+
+En la fase de evaluación se verificó que las diferentes piezas de la aplicación cumplieran con los criterios de éxito definidos desde el punto de vista técnico y de negocio. Así, desde la parte técnica se validó la simplicidad de hacer consultas enfocadas en la exploración de datos sobre el modelo multidimensional, las cuales suelen involucrar el filtrado o agrupación por los distintos atributos de las dimensiones. Esto se logró siguiendo un enfoque OLAP que prioriza la obtención directa de las métricas sobre la necesidad de hacer cálculos adicionales, asegurando un acceso rápido y flexible a la información clave para las visualizaciones.
+
+Respecto a los tableros de control, los expertos evaluaron la facilidad de uso de la aplicación, la capacidad de generar análisis comparativos relevantes y la utilidad de los tableros de control para la exploración de datos en contextos investigativos. En estas revisiones también se recibieron comentarios favorables por la alineación del producto con los requerimientos funcionales identificados en etapas previas, garantizando así la calidad y aplicabilidad del producto antes de su entrega final.
+
+\subsection{Despliegue de la solución}
+
+El despliegue de la aplicación se realizó utilizando dos servidores locales independientes: uno para el frontend (desarrollado con React) y otro para el backend (implementado con FastAPI). Así, el entorno de desarrollo utilizó una máquina de gama media con sistema operativo Windows 11 Home, equipada con un procesador AMD Ryzen 5 3500U de 2.10 GHz, 12 GB de RAM y 198 GB de almacenamiento disponible.
+
+Cabe notar que la única operación altamente demandante en recursos computacionales es la obtención y la persistencia de la información de un estudio. Usando el conjunto de datos propuesto, la máquina demora en promedio 1 minuto para hacer el cálculo de las betadiversidades, ya que esta es una operación intensiva en CPU y memoria RAM por sus pasos intermedios como la rarefacción y la lectura del árbol filogenético, siendo el cálculo de las métricas de distancia el principal cuello de botella. Posterior a esto, las inserciones son demandantes en memoria y disco por el caché y los INSERTs masivos, por lo que esta etapa suele demorar en promedio un minuto y medio adicional. Después de incorporar dicho estudio, el tamaño en disco de la base de datos es de 11,5 MB.
+
+Teniendo en cuenta lo anterior, para un despliegue en producción con múltiples usuarios se recomiendan máquinas de uso general como las de la serie E2 de Google Cloud, ideales para servidores web con poco tráfico \parencite{GoogleCloud2025a}. Sin embargo, debido a las necesidades de almacenamiento que crecen con cada estudio incorporado, es aconsejable seguir usando bases de datos robustas como PostgreSQL, que pueden implementarse en servicios como CloudSQL con instancias N2, las cuales son adecuadas para bases de datos pequeñas (de 1 a 100 GB) \parencite{GoogleCloud2025b}.
+
+\subsection{Retroalimentación}
+
+Hubo dos espacios formales de retroalimentación con el cliente. El primero se presentó con el primer prototipo de la aplicación en su versión ve0.1.0. En dicha oportunidad, el interesado mencionó la utilidad de la herramienta para hacer análisis exploratorios de datos de forma gráfica, lo cual suele ser muy conveniente para los investigadores a la hora de formular hipótesis y nuevas preguntas. Eso sí, también indicó su deseo de incorporar la librería del proyecto concurrente en los gráficos del producto de datos, con el fin de integrar nuevos análisis con un enfoque más estadístico y científico. Además, el cliente manifestó su interés por la funcionalidad de selección de variables de interés para los gráficos, y sugirió expandirla a más diagramas incorporando mayores opciones de control, como la posibilidad de realizar análisis comparativos al segmentar los datos por variables categóricas.
+
+En el segundo espacio formal de retroalimentación se mostró la versión v0.3.2 con las recomendaciones brindadas anteriormente y las mejoras pertinentes. En aquella ocasión, el cliente valoró positivamente el trabajo final entregado, indicando su posible uso en la docencia y en las fases iniciales de investigaciones académicas. En esta reunión final, el cliente manifestó especial interés en el despliegue del producto en un entorno productivo, para evitar que los biólogos e investigadores tuvieran que interactuar directamente con las piezas de código, sino que solamente los interesados pudieran acceder a la aplicación a través de la interfaz gráfica. De este modo, los cambios para el despliegue en producción conforman un trabajo futuro de vital importancia.
+
+
+\section{Resultados}
+
+\subsection{Sistema de información estructurado}
+
+Se logró implementar un sistema de información acorde con los diseños y la arquitectura de software. Así, se obtuvo un modelo multidimensional que permitió realizar consultas desde distintas perspectivas, integrando datos clínicos, demográficos y microbianos para apoyar los procesos de visualización y análisis tanto descriptivos como diagnósticos. 
+
+Para la entrega final, las visualizaciones hacen uso de todas las tablas de hechos, a excepción de la tabla relacionada con la presencia de OTUs. Esto se debe a que las métricas relevantes de la matriz de conteos ya han sido persistidas en otras tablas, pero se deja abierta la posibilidad de reconstruir dicha matriz para análisis más complejos o para otros requerimientos funcionales. De este modo, el 100\% de las medidas de las tablas de hechos restantes fueron visualizadas. Adicionalmente, el 75\% de los atributos pertenecientes a las dimensiones ya fueron utilizados directamente para hacer filtros o agrupaciones en los tableros de control, puesto que hacían parte de las historias de usuario a implementar. Estos resultados respaldan la pertinencia y efectividad de la estrategia de modelado seleccionada.
+
+\subsection{Aplicación web}
+
+Con el sistema de información ya implementado, se completó satisfactoriamente el desarrollo de las funcionalidades previstas en las historias de usuario obligatorias. 
+
+\subsubsection{Endpoints expuestos}
+
+Como puede verse en la figura \ref{fig:backend}, se implementaron 8 endpoints a través de 4 controladores, contando la aplicación principal (\textit{plots, database, users} y \textit{default}). El controlador de diagramas (\textit{plots}) permite la consulta de la información disponible de un gráfico, los datos de un gráfico y el acceso a tokens específicos. Otro controlador de suma importancia es el relacionado con los usuarios (\textit{users}), ya que permite el manejo de sus sesiones y sus tokens de autenticación.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/backend.png}
+	\caption{Rutas del \textit{backend} visualizadas con Swagger UI}
+	\label{fig:backend}
+\end{figure}
+
+\subsubsection{Manejo de usuarios}
+
+La aplicación permite el inicio de sesión a través de las credenciales definidas por el usuario. Cuando la autenticación es exitosa como en la figura \ref{fig:home}, el usuario es redirigido a una pantalla principal, desde la cual puede acceder a los tableros de control de su estudio, utilizar funcionalidades adicionales según su rol o cerrar sesión.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/log_in.png}
+	\caption{Ingreso de credenciales en la pantalla de inicio de sesión}
+	\label{fig:log_in}
+\end{figure}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/home.png}
+	\caption{Pantalla de inicio}
+	\label{fig:home}
+\end{figure}
+
+\subsection{Visualización de tableros de control e Insights}
+
+Cuando el usuario decide ir a los tableros de control de un estudio cargado, puede ver tres pestañas. Cada pestaña corresponde a una categoría con análisis descriptivos y diagnósticos, ya sean de carácter demográfico, clínico o de microorganismos. Adicionalmente, cada gráfico permite el ingreso de variables de interés para obtener las métricas, filtrar o agrupar los datos visualizados.
+
+\subsubsection{Análisis demográfico}
+
+Respecto a la demografía, podemos saber lo siguiente según el dashboard de la figura \ref{fig:dashboard1}:
+
+\begin{itemize}
+	\item Los sujetos pertenecen a 5 de las principales ciudades colombianas, siendo Medellín la que más sujetos de investigación tiene.
+	\item La pirámide poblacional con forma de bulbo indica que la muestra está compuesta por adultos entre los 18 y 62 años, con una mayor concentración en el rango de 30 a 44 años.
+	\item La población analizada está balanceada entre hombres y mujeres, aunque se observa una ligera mayor proporción de mujeres.
+	\item El 63\% de los sujetos son de nivel socioeconómico medio (estrato 3 y 4), siendo el estrato bajo el segundo con mayor representación en la muestra.
+	\item Todos los sujetos se identifican como mestizos.
+	\item Por dichas características, esta muestra representa adecuadamente a los adultos colombianos de sectores urbanos, siendo quizás el único aspecto negativo la aparente baja diversidad étnica en la selección o clasificación de los participantes durante el estudio.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/dashboard1.png}
+	\caption{Pestaña ``Demografía'' de los tableros de control}
+	\label{fig:dashboard1}
+\end{figure}
+
+\subsubsection{Análisis clínico}
+
+En cuanto a la información clínica de los sujetos, evidenciamos lo siguiente de acuerdo con el dashboard de la figura \ref{fig:dashboard2}:
+
+\textbf{Categorización clínica:}
+
+\begin{itemize}
+	\item Solo el 31\% de participantes tienen un peso normal, dado que los demás tienen sobrepeso o son obesos según su IMC.
+	\item El 61\% de los sujetos tienen un estado cardiometabólico saludable, y el resto de ellos tienen un estado anormal dados los exámenes médicos. 
+	\item Solo el 13\% de los participantes es fumador activo.
+	\item La mitad de los sujetos toma algún medicamento relacionado con enfermedades cardiovasculares o digestivas.
+	\item El 66\% de los participantes tiene muestras fecales con una consistencia normal, siendo más común la consistencia blanda que la dura.
+	\item Solo el 4\% de los participantes tenía sangre oculta en su materia fecal.
+\end{itemize}
+
+\textbf{Factor cronológico (Edad):}
+
+\begin{itemize}
+	\item Mientras que la correlación con el IMC es baja (0.08), existe una correlación positiva moderada con el porcentaje de grasa corporal (0.38) y una relación positiva más leve con la circunferencia de la cintura (0.24).
+	\item Se observa una tendencia en la necesidad del control de azúcar a medida que aumenta la edad, con una correlación positiva de HbA1c (0.25), al igual que con los lípidos por un leve incremento en el colesterol total (0.23) y LDL (0.15).
+	\item Los niveles de HDL, glucosa, insulina e índices de alfa diversidad bacteriana se mantienen sin una tendencia clara respecto a la edad, lo que sugiere que estos marcadores no están propiamente condicionados por el envejecimiento en esta población.
+\end{itemize}
+
+\textbf{Medidas antropométricas y Resistencia metabólica:}
+
+\begin{itemize}
+	\item El IMC y la circunferencia de la cintura se comportan de forma casi idéntica, con una correlación positiva muy fuerte de 0.87, y ambos se vinculan fuertemente con el porcentaje de grasa corporal (0.62 y 0.53 respectivamente).
+	\item A medida que aumentan el IMC  y la cintura, los niveles de insulina suben de forma marcada (0.56 y 0.52 respectivamente), señalando una relación directa con el riesgo metabólico.
+	\item El IMC muestra una relación positiva moderada con el indicador de inflamación hs-CRP (0.29), mostrando que a mayor masa corporal hay un estado inflamatorio más activo.
+	\item Existe una relación negativa notoria entre la cintura (-0.38) y el IMC (-0.25) con el HDL, lo que significa que el aumento de medidas corporales tiende a reducir el colesterol protector.
+\end{itemize}
+
+\textbf{Lípidos y Riesgo cardiovascular:}
+
+\begin{itemize}
+	\item El colesterol total y el LDL presentan una correlación positiva elevada (0.85), confirmando que en esta población el colesterol total está mayoritariamente compuesto por la parte ``mala'' (LDL).
+	\item Los triglicéridos muestran una relación negativa moderada con el HDL (-0.40), reflejando el perfil lipídico típico del síndrome metabólico, donde niveles elevados de triglicéridos suelen acompañarse de bajo HDL \parencite{Cleveland2023}.
+	\item Los triglicéridos también se relacionan positivamente con el colesterol total (0.39) y con la HbA1c (0.33), vinculando el metabolismo de las grasas con el del azúcar.
+	\item La insulina no solo se relaciona con el peso, sino también positivamente con los triglicéridos (0.27) y la HbA1c (0.29). 
+\end{itemize}
+
+\textbf{Diversidad bacteriana y Ejercicio físico:}
+
+\begin{itemize}
+	\item La riqueza bacteriana tiende a disminuir levemente a medida que aumentan la cintura (-0.14), el IMC (-0.11) y los triglicéridos (-0.11), mostrando una relación negativa leve pero constante con el exceso de peso.
+	\item Existe una relación negativa leve entre la riqueza bacteriana y el marcador de inflamación hs-CRP (-0.10), sugiriendo que una menor diversidad en el ecosistema intestinal podría estar ligada a una mayor inflamación sistémica.
+	\item Los minutos de actividad física (MET min/semana) muestran una relación prácticamente nula con la mayoría de las variables, con apenas una leve tendencia negativa hacia la grasa corporal (-0.09).
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/dashboard2.png}
+	\caption{Pestaña ``Clínicos'' de los tableros de control}
+	\label{fig:dashboard2}
+\end{figure}
+
+\subsubsection{Análisis de microorganismos}
+
+Respecto a la información bacteriana, podemos saber lo siguiente según el dashboard de la figura \ref{fig:dashboard3}:
+
+\textbf{Categorización taxonómica de microorganismos:}
+
+Los filos más populares son: 
+
+\begin{itemize}
+	\item \textbf{Firmicutes (Bacillota):} Este filo se ha relacionado tradicionalmente con dietas ricas en grasas saturadas y azúcares, aunque los hallazgos reportados en la literatura muestran ciertos patrones discordantes. Por ejemplo, el estudio de \textcite{Escobar2014} mostró que en los colombianos este filo tiende a disminuir a medida que aumenta el IMC.
+	
+	En esta población destacan las familias Ruminococcaceae (con los géneros Ruminococcus y Faecalibacterium) y Lachnospiraceae.
+		
+	\item \textbf{Bacteroidetes (Bacteroidota):} Estas bacterias generalmente mutualistas están correlacionadas con dietas ricas en fibra, frutas y vegetales, por lo que se les suele asociar a fenotipos magros. No obstante, en la cohorte estudiada por \textcite{Escobar2014}, su abundancia se mantuvo estable frente a los cambios de IMC. 
+	
+	En esta cohorte resalta la familia Prevotellaceae y su género Prevotella.
+		
+	\item \textbf{Proteobacterias:} Incluye diversas bacterias patógenas y oportunistas. Además, suelen relacionarse con estados de disbiosis y con dietas occidentales modernas \parencite{Rizzatti2017}.
+	
+	En esta muestra destaca la familia Enterobacteriaceae y su género Escherichia. 
+		
+	\item \textbf{Actinobacterias:} Incluye bacterias que suelen verse favorecidas por el consumo de prebióticos, siendo fundamentales para la protección de la barrera intestinal.
+	
+	En esta población destacan las familias Coriobacteriaceae y Bifidobacteriaceae (con el género Bifidobacterium).
+	
+	\item \textbf{Verrucomicrobios:} Comprende bacterias asociadas con perfiles intestinales saludables, y se han relacionado con dietas ricas en alimentos de origen vegetal. 
+	
+	En la cohorte en cuestión predomina la familia Verrucomicrobiaceae y su género Akkermansia, el cual según el estudio de \textcite{Escobar2014} es menos abundante en sujetos obesos.
+\end{itemize}
+
+\textbf{Alfa y Beta Diversidad de los sujetos:}
+
+\begin{itemize}
+	\item En promedio, los participantes presentaron una riqueza bacteriana de 234 OTUs, con valores entre 86 y 462 OTUs.
+	\item Descriptivamente, las mujeres presentaron una media de riqueza microbiana aproximadamente 11\% superior a la observada en hombres. Este comportamiento es estadísticamente significativo en la literatura científica, debido a las hormonas sexuales femeninas \parencite{DeLaCuestaZuluaga2019AgeSex} y a una mayor tendencia hacia el autocuidado de la dieta en este grupo \parencite{GarciaVega2020}.
+	\item Los sujetos de Bogotá presentaron, en promedio, una mayor riqueza microbiana respecto a las demás ciudades, posiblemente influenciada por la diversidad poblacional, alimentaria y migratoria de la ciudad capital.
+	\item No se observaron diferencias notorias en la diversidad alfa al segmentar por nivel socioeconómico, estado cardiometabólico o consumo de medicamentos para esta población.
+	\item Los participantes con materia fecal blanda, diarréica o con presencia de sangre tendieron a presentar menores niveles de diversidad alfa.
+	\item Los clústeres más marcados para beta diversidades se evidenciaron al segmentar por la ciudad y sexo de los participantes. Sin embargo, hay un solapamiento considerable entre grupos, mientras que los ejes del PCoA explicaron solamente el 26\% de la variación total.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/dashboard3.png}
+	\caption{Pestaña ``Microorganismos'' de los tableros de control}
+	\label{fig:dashboard3}
+\end{figure}
+
+\subsubsection{Características de las visualizaciones}
+
+Como puede apreciarse en la figura \ref{fig:interactive}, las gráficas incorporan elementos interactivos, como \textit{tooltips}, manejo de zoom, opciones de desplazamiento, guardado de imágenes, entre otros.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{figures/interactive.png}
+	\caption{Opciones de configuración y de interactividad con una gráfica}
+	\label{fig:interactive}
+\end{figure}
+
+Además, la aplicación maneja internacionalización para el idioma inglés y español. Por defecto, la aplicación toma el idioma del navegador del usuario, pero el usuario también puede configurar esta opción a través de un botón en la barra de navegación. Como se observa en la Figura \ref{fig:i18n}, la interfaz realiza una traducción completa del contenido al idioma seleccionado. 
+
+Sin embargo, los nombres propios con alta variabilidad, como la clasificación taxonómica de los microorganismos,  mantienen su formato original. Este comportamiento es esperable en estrategias de internacionalización, principalmente por la inviabilidad de mapear todos los valores posibles y por la existencia de convenciones en la presentación de los datos.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\linewidth]{figures/i18n.png}
+	\caption{\centering Pestaña ``Microorganismos'' con localización para idioma inglés de Estados Unidos}
+	\label{fig:i18n}
+\end{figure}
+
+\subsection{Validación con expertos}
+
+Se obtuvo una valoración positiva por parte de expertos en analítica de datos y microbiología, quienes evaluaron tanto los aspectos técnicos como la utilidad de la solución propuesta. En general, los especialistas destacaron la relevancia de la herramienta para el análisis exploratorio de datos clínicos y microbianos, así como su potencial para apoyar futuras investigaciones.
+
+Desde el área técnica, se valoraron positivamente aspectos de vital importancia como el levantamiento de requerimientos funcionales, la arquitectura de software y la presentación adecuada de los tableros de control, la cual favorece atributos de calidad como la usabilidad y accesibilidad. Por otro lado, desde el punto de vista del cliente se destacó la correcta incorporación de análisis comunes de la microbiota, la interactividad de los gráficos y el potencial de seguir construyendo sobre la solución propuesta.
+
+\subsection{Posicionamiento frente a otras soluciones}
+
+\subsubsection{Comparación con las herramientas identificadas}
+
+A continuación, se compara la propuesta de BiotaDash con las principales herramientas identificadas en el estado del arte: la plataforma en la nube Nephele \parencite{Weber2017}, el servicio de análisis metagenómico MG-RAST \parencite{Keegan2016}, la guía metodológica y aplicación GUSTA ME \parencite{Buttigieg2014}, y Knomics-Biota \parencite{Efimova2018}, considerada la solución más afín a la desarrollada.
+
+Como punto de partida para la comparación, se tomó como referencia la tabla comparativa de funcionalidades presentada por \textcite{Efimova2018}. Las características allí reportadas fueron contrastadas con las fuentes originales y complementadas con criterios adicionales alineados con los objetivos de la aplicación.
+
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{3cm}|*5{>{\raggedright\arraybackslash}X|}}
+	\caption{Comparativa de las herramientas bioinformáticas} \label{tab:plataformas_bioinformaticas} \\
+	\hline
+	\textbf{Característica} & \textbf{Nephele} & \textbf{MG-RAST} & \textbf{GUSTA ME} & \textbf{Knomics-Biota} & \textbf{BiotaDash} \\
+	\hline
+	\endhead
+	
+	Cargue de datos & Sí & Sí & Sí & Sí & Sí, mejorable \\ \hline
+	Secuenciación de 16S rRNA & Sí & Sí & No & Sí & No, no planeada por indicación del cliente \\ \hline
+	Selección de la preparación de datos & Sí, múltiples pipelines & Sí & Sí, limitada & No & No, prevista como trabajo futuro \\ \hline
+	Análisis de datos básico & Sí & Sí & Sí, limitado & Sí & Sí \\ \hline
+	Filtros, segmentaciones y comparaciones & Sí & No & Sí & Sí & Sí \\ \hline
+	Visualizaciones interactivas & No & No & No & Sí & Sí \\ \hline
+	Integración de metadatos & Sí, limitada & Sí, limitada & No & Sí & Sí, mejorada \\ \hline
+	Exploración clínica & No & No & No & Sí, muy limitada & Sí, mejorada \\ \hline
+	Guías metodológicas & Sí, limitadas & No & Sí & No & No, previstas como trabajo futuro \\ \hline
+	Disponibilidad de la plataforma & Muy alta, propia del NIAID (National Institute of Allergy and Infectious Diseases) & Media - Alta, soporte reducido & Media, soporte reducido & Baja, no accesible desde internet en Colombia & Alta, mejorable \\ \hline
+\end{xltabular}
+
+El posicionamiento en la tabla \ref{tab:plataformas_bioinformaticas} muestra que BiotaDash se encuentra alineada con las capacidades ofrecidas por las principales soluciones identificadas, destacándose en los aspectos esperados como la exploración clínica y la integración de metadatos. No obstante, algunas funcionalidades presentes en otras plataformas, como la personalización de la preparación de datos y la carga de datos estándar, no fueron incluidas en el alcance actual y se consideran oportunidades de mejora para futuras versiones.
+
+\subsubsection{Cumplimiento de la brecha identificada}
+
+En términos generales, el desarrollo de esta solución resuelve la desconexión entre los enfoques clínicos y biológicos que se evidenció en la justificación del proyecto. Al consolidar la información de la microbiota con los metadatos humanos detallados (como las variables sociodemográficas, antropométricas y estados de salud) en una sola arquitectura, la plataforma es capaz de superar la especialización fragmentada de las herramientas encontradas. Además, aplicar este enfoque integrado a una cohorte colombiana ayuda a mitigar la falta de datos y de comprensión de la población latinoamericana en la literatura global. Así, se dan los primeros pasos hacia un entorno donde los investigadores locales pueden extraer \textit{insights} aplicables a su propio contexto, sin tener que dividir su flujo de trabajo entre múltiples herramientas independientes.
+
+Por otra parte, el proyecto abordó los desafíos estadísticos y computacionales de la microbiota desde la infraestructura de datos. En lugar de obligar al investigador a lidiar con tareas complejas en cada consulta (como el manejo de grandes volúmenes de datos, matrices dispersas, la alta correlación de variables o la naturaleza composicional de las abundancias), la plataforma abstrae estas dificultades a través de un proceso automatizado de ETL. De esta forma, al unificar los datos multidimensionales en un modelo de copo de nieve optimizado para el análisis, se reduce la complejidad y se crean estructuras claras que el sistema de información puede consultar con rapidez y flexibilidad.
+
+Por último, la solución se concentra en la entrega de tableros de control interactivos que facilitan una exploración visual organizada por temáticas. Por medio de filtros dinámicos y agrupaciones, BiotaDash permite relacionar métricas puntuales (como las alfa y beta diversidades) con el perfil clínico del paciente, lo que facilita la obtención de conclusiones descriptivas y diagnósticas sin exigir conocimientos informáticos avanzados. Por lo tanto, el valor del proyecto radica en su capacidad de unificar, centralizar y explorar estos datos estructurados, con el objetivo de cerrar la brecha de usabilidad que puede separar a la biología del entendimiento médico.
+
+\section{Conclusiones}
+
+El desarrollo de este producto demostró la eficacia de las estrategias de analítica de datos, como los modelos multidimensionales y los tableros de control, en el análisis exploratorio de información compleja y con gran cantidad de metadatos. Gracias a las funcionalidades implementadas en la solución, fue posible facilitar la carga, limpieza, consulta y visualización de datos clínicos, demográficos y microbianos, lo cual en últimas permitió descubrir patrones, relaciones y tendencias entre la microbiota intestinal y las características de los sujetos. Esto no solo aporta al entendimiento científico del microbioma humano, sino que también habilita un enfoque más accesible para investigaciones futuras y para la docencia de estas temáticas.
+
+El producto desarrollado no solo responde a las necesidades más evidentes del análisis de datos, sino que también promueve una solución centrada en el usuario que puede ser escalada y adaptada con facilidad. Esto es posible gracias a su arquitectura modular y al uso de tecnologías ampliamente adoptadas, lo que facilita su extensión a nuevos conjuntos de datos y requerimientos analíticos. De esta forma, se abren nuevas posibilidades para el uso de esta herramienta tanto en el ámbito científico como en aplicaciones clínicas futuras basadas en la evidencia recopilada.
+
+\section{Trabajo futuro}
+
+A partir del trabajo realizado, se identifican varias oportunidades de mejora y extensión que podrían enriquecer el producto y ampliar su aplicabilidad. Una de las posibilidades es incorporar el análisis de datos de la dieta, el cual permitiría estudiar las relaciones entre la microbiota y los hábitos alimenticios de los sujetos. De igual manera, es importante incorporar la carga de archivos explícita desde la interfaz, ya que así cada usuario podría gestionar múltiples estudios a la vez. También resulta clave permitir la selección y visualización de los pasos de preparación de datos para una mayor transparencia y control por parte del usuario, tal y como se menciona en las historias de usuario respectivas con prioridad ``Opcional'' y ``Deseable''.
+
+Otro frente relevante es la incorporación de pruebas de software automatizadas, lo cual elevaría la confiabilidad y mantenibilidad del sistema, ya que de momento solo hay algunos mecanismos como la disposición de datos ficticios para probar la ingestión y persistencia de la información en el modelo multidimensional. Asimismo, desplegar la solución en un ambiente de producción robusto es fundamental para seguir recibiendo retroalimentación de más usuarios. En este último ítem se pueden incluir distintas mejoras desde la contenerización de la aplicación hasta la adopción de bases de datos en la nube, las cuales serían más robustas en términos de almacenamiento y concurrencia. 
+
+Otra de las mejoras naturales es la incorporación de nuevos gráficos, los cuales pueden inspirarse en el estado del arte y la selección de visualizaciones documentada. En dicha inclusión de nuevos análisis también está la posibilidad de realizar tareas de mayor complejidad, como las de carácter predictivo, pero esto sí requeriría de validación adicional con los interesados.
+
+\section{Referencias}
+
+\printbibliography[heading=none] % Prints bibliography
+
+\newpage
+\appendix
+\section{Anexos}
+
+\subsection{Historias de usuario detalladas}
+
+\textbf{Nota:} Los puntos de historia se asignan individualmente a cada historia de usuario dentro del detalle, no a todas las historias de usuario vinculadas en conjunto.
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con la carga de datos y metadatos}
+	\label{tab:detail_1} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-01, HU-02, HU-03 y HU-04
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 1\newline \textbf{Implementación:} 3 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El usuario debe poder subir archivos de texto.
+		\item El usuario debe poder especificar el tipo de datos o metadatos (por ejemplo, demográficos, perfil clínico, datos de microorganismos, taxonomía o metadatos de dieta).
+		\item Al subir un archivo válido, el sistema debe almacenarlo correctamente y permitirle al usuario continuar con la siguiente fase.
+		\item Si el archivo es inválido (por ejemplo, tiene un formato incorrecto o está corrupto), el sistema debe rechazar la carga y notificar claramente al usuario.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con la visualización de la preparación de datos}
+	\label{tab:detail_2} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-05 y HU-06
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 8 \newline \textbf{Implementación:}  20\\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El usuario puede visualizar un perfilamiento de datos resumido para cada atributo o columna (por ejemplo, tipo de dato, valor mínimo, valor máximo, número de nulos, distribución de datos a través de un histograma o gráfico de barras).
+		\item El usuario puede ver una vista previa de los datos estructurados.
+		\item El usuario puede seleccionar diferentes pasos de preprocesamiento (por ejemplo, eliminar filas con valores nulos o aplicar transformaciones).
+		\item El usuario puede visualizar el cambio previsto en el perfilamiento de datos y la vista previa tras aplicar cada paso de preprocesamiento.
+		\item El usuario puede confirmar el \textit{pipeline} de preprocesamiento y este se ejecuta como se especificó.
+		\item Se respetan las asociaciones entre datos y metadatos durante la preparación.
+		\item Si el sistema detecta errores, se notifica claramente al usuario.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con la preparación de datos}
+	\label{tab:detail_3} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-07 y HU-08
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 8 \newline \textbf{Implementación:}  40\\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item Los pasos de preprocesamiento seleccionados se ejecutan en orden sobre los datos o metadatos.
+		\item El resultado final se usa para la fase de visualización.
+		\item Durante la preparación de datos, el sistema comunica claramente la finalización de cada etapa relevante.
+		\item Se respetan las asociaciones entre datos y metadatos.
+		\item Si se detectan errores, el usuario es notificado claramente.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con la selección de los análisis a realizar}
+	\label{tab:detail_4} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-09
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 8 \newline \textbf{Implementación:} 3\\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El sistema solo muestra los análisis posibles con los datos o metadatos proporcionados.
+		\item El usuario puede seleccionar qué análisis descriptivos o diagnósticos desea visualizar.
+		\item La fase de visualización posterior coincide con la selección de análisis del usuario.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con las guías estadísticas y de preparación de datos}
+	\label{tab:detail_5} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-10
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 20 \newline \textbf{Implementación:} 5 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El sistema describe el propósito y aplicabilidad de cada paso de preprocesamiento.
+		\item El sistema explica el objetivo, comportamiento, casos de uso y limitaciones conocidas de cada método estadístico.
+		\item Cada método y paso incluye al menos una referencia autoritativa (por ejemplo, un artículo científico o libro).
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con los análisis descriptivos y diagnósticos para la demografía, el perfil clínico y los microorganismos}
+	\label{tab:detail_6} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-11, HU-12, HU-13, HU-15, HU-16 y HU-17
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 8 \newline \textbf{Implementación:} 13\\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item Hay al menos 3 gráficos por categoría (composición microbiana, análisis clínico y demográfico).
+		\item Cada categoría se presenta en al menos una pestaña del tablero de control.
+		\item Los gráficos son interactivos (por ejemplo, con tooltips, permiten filtrar o hacer zoom)
+		\item Los gráficos permiten seleccionar variables de interés si es pertinente.
+		\item Cada gráfico incluye título, ejes, etiquetas y otros elementos para una visualización significativa.
+		\item Los gráficos están relacionados con los análisis más comunes o recomendados según el estado del arte o investigaciones adicionales.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con los análisis descriptivos y diagnósticos para la dieta humana}
+	\label{tab:detail_7} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-14 y HU-18
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 8 \newline \textbf{Implementación:} 13 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item Hay al menos 3 gráficos para esta categoría (dieta humana).
+		\item La categoría se presenta en al menos una pestaña del tablero de control.
+		\item Los gráficos son interactivos (por ejemplo, con tooltips, permiten filtrar o hacer zoom).
+		\item Los gráficos permiten seleccionar variables de interés si es pertinente.
+		\item Cada gráfico incluye título, ejes, etiquetas y otros elementos para una visualización significativa.
+		\item Los gráficos están relacionados con los análisis más comunes o recomendados sobre microbiota y dieta según el estado del arte o investigaciones adicionales.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con el registro de usuario}
+	\label{tab:detail_8} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-19 \\
+	\hline
+	Prioridad & Deseable \\
+	\hline
+	Puntos de historia & \textbf{Diseño:} 2 \newline \textbf{Implementación:} 5 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item Los campos de nombre de usuario, rol, contraseña y confirmación de contraseña deben ser obligatorios.
+		\item La contraseña y la confirmación de contraseña deben coincidir.
+		\item El registro exitoso redirige a la página de inicio.
+		\item Si el registro no tiene éxito, el sistema debe mostrar un mensaje de error apropiado.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con el inicio de sesión}
+	\label{tab:detail_9} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-20
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 2 \newline \textbf{Implementación:} 8 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El usuario puede iniciar sesión correctamente con un nombre de usuario y contraseña válidos.
+		\item Al iniciar sesión, el usuario es redirigido a su página de inicio.
+		\item Si se ingresan credenciales incorrectas, el sistema muestra un mensaje de error apropiado.
+		\item El campo de contraseña debe ofuscar el texto (colocar asteriscos o puntos en vez de texto plano).
+		\item Tras iniciar sesión, la sesión del usuario permanece activa hasta cerrar sesión o tras cierto periodo de inactividad.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con la visualización de la página de inicio}
+	\label{tab:detail_10} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-21
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 5 \newline \textbf{Implementación:} 13 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item El usuario puede ver o ser redirigido a su información personal, como sus credenciales.
+		\item El usuario puede crear y eliminar estudios desde esta vista.
+		\item El usuario puede seleccionar un estudio para acceder a sus tableros de control.
+		\item El usuario puede cerrar sesión desde esta vista.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{
+		|>{\raggedright\arraybackslash\hsize=0.3\hsize}X
+		|>{\raggedright\arraybackslash\hsize=0.7\hsize}X|
+	}
+	\caption{\centering Detalle de las historias relacionadas con el cierre de sesión}
+	\label{tab:detail_11} \\
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endfirsthead
+	\hline
+	\textbf{Elemento} & \textbf{Información} \\
+	\endhead
+	\hline
+	Historias de usuario & HU-22
+	\\ \hline
+	Puntos de historia  & \textbf{Diseño:} 1 \newline \textbf{Implementación:} 5 \\
+	\hline
+	Criterios de aceptación &
+	\begin{itemize}[nosep]
+		\item Al activar la función de cierre de sesión, el usuario es redirigido a la página de inicio de sesión o página principal.
+		\item La sesión activa del usuario se termina, requiriendo nueva autenticación para acceder a áreas restringidas.
+		\item Tras cerrar sesión, el sistema invalida el token de sesión (u equivalente) para prevenir accesos no autorizados.
+		\item Cualquier dato en caché (por ejemplo, en almacenamiento local) se borra de forma segura.
+		\item Luego de cerrar sesión, el usuario no puede volver a páginas con autenticación sin reingresar sus credenciales.
+	\end{itemize} \\
+	\hline
+\end{xltabular}
+
+\subsection{Diccionarios de datos}
+
+\textbf{Nota:} Los errores ortográficos y de presentación menores en los nombres de los atributos o filas son propios de los conjuntos de datos.
+
+\begin{xltabular}{\textwidth}{|l|l|X|}
+	\caption{\centering Diccionario de datos del conjunto de datos antropométricos}
+	\label{tab:dict_anthro} \\
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endfirsthead
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endhead
+	\hline
+	ID & String & Identificador único del sujeto \\ \hline
+	city & String & Ciudad de origen del sujeto \\ \hline
+	socioeconomic & Integer & Estrato socioeconómico del sujeto (Del 1 al 6) \\ \hline
+	sex & String & Sexo del sujeto (male/female) \\ \hline
+	age & Integer & Edad del sujeto (años) \\ \hline
+	age\_range & String & Rango de edad al que pertenece el sujeto. Puede ser 18\_40 o 41\_62, indicando los rangos en años \\ \hline
+	HDL & Integer & Niveles de colesterol HDL (mg/dL) \\ \hline
+	LDL & Float & Niveles de colesterol LDL (mg/dL) \\ \hline
+	cholesterol & Integer & Colesterol total (mg/dL) \\ \hline
+	triglycerides & Integer & Nivel de triglicéridos (mg/dL) \\ \hline
+	hsCRP & Float & Medida de proteína C-reactiva ultrasensible (mg/L) \\ \hline
+	glucose & Integer & Glucosa en sangre (mg/dL) \\ \hline
+	glycosylated\_hg & Float & Hemoglobina glicosilada (HbA1c) (\%) \\ \hline
+	adiponectin & Float & Nivel de adiponectina ($\mu$g/mL) \\ \hline
+	insulin & Float & Nivel de insulina ($\mu$U/mL) \\ \hline
+	HOMA\_IR & Float & Índice HOMA-IR (Índice de resistencia a la insulina). No posee unidades \\ \hline
+	stool\_consistency & String & Consistencia de las heces (Normal, Hard, Mushy o Diarrheic) \\ \hline
+	hiden\_blood & String & Presencia de sangre oculta en heces (Positive/Negative) \\ \hline
+	systolic\_bp & Float & Presión arterial sistólica (mmHg) \\ \hline
+	diastolic\_bp & Integer & Presión arterial diastólica (mmHg) \\ \hline
+	bmi & Float & Índice de masa corporal, abreviado como IMC (kg/m$^{2}$) \\ \hline
+	bmi\_class & String & Clasificación del IMC (Lean, Overweight o Obese) \\ \hline
+	body\_fat & Float & Porcentaje de grasa corporal (\%) \\ \hline
+	waist & Float & Circunferencia de cintura (cm) \\ \hline
+	medicament & String & Uso de medicamentos (Yes/No) \\ \hline
+	fiber & Integer & Consumo diario de fibra (g/día) \\ \hline
+	per\_protein & Float & Consumo diario de proteínas (g/día) \\ \hline
+	per\_animal\_protein & Float & Consumo diario de proteínas animales (g/día) \\ \hline
+	per\_total\_fat & Float & Consumo diario de grasas totales como porcentaje del total calórico (\%) \\ \hline
+	per\_saturated\_fat & Float & Consumo diario de grasas saturadas como porcentaje del total calórico (\%) \\ \hline
+	per\_monoinsaturated\_fat & Float & Consumo diario de grasas monoinsaturadas como porcentaje del total calórico (\%) \\ \hline
+	per\_polyunsaturated\_fat & Float & Consumo diario de grasas poliinsaturadas como porcentaje del total calórico (\%) \\ \hline
+	per\_carbohydrates & Float & Consumo diario de carbohidratos como porcentaje del total calórico (\%) \\ \hline
+\end{xltabular}
+
+
+\begin{xltabular}{\textwidth}{|l|l|X|}
+	\caption{\centering Diccionario de datos del conjunto de datos de sujetos humanos}
+	\label{tab:dict_subjects} \\
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endfirsthead
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endhead
+	\hline
+	Sample & String & Identificador de la muestra del sujeto \\
+	\hline
+	Adiponectin & Float & Nivel de adiponectina ($\mu$g/mL) \\
+	\hline
+	Body\_fat\_percentage & Float & Porcentaje de grasa corporal (\%) \\
+	\hline
+	Calorie\_intake & Integer & Ingesta calórica diaria (kcal/día) \\
+	\hline
+	Cardiometabolic\_status & String & Clasificación del estado cardiometabólico (Healthy o Abnormal) \\
+	\hline
+	Diastolic\_BP & Integer & Presión arterial diastólica (mmHg) \\
+	\hline
+	Glucose & Integer & Glucosa en sangre (mg/dL) \\
+	\hline
+	HDL & Integer & Colesterol HDL (mg/dL) \\
+	\hline
+	Hb1Ac & Float & Hemoglobina glicosilada (HbA1c) (\%) \\
+	\hline
+	Insulin & Float & Nivel de insulina ($\mu$U/mL) \\
+	\hline
+	LDL & Float & Colesterol LDL (mg/dL) \\
+	\hline
+	MET\_min\_week & Float & Medida del volumen total de actividad física moderada a vigorosa (MVPA) realizado en una semana, expresado en equivalentes metabólicos (MET) multiplicados por los minutos de actividad. \\
+	\hline
+	Medicament\_use & String & Uso de medicamentos (Yes/No) \\
+	\hline
+	Systolic\_BP & Float & Presión arterial sistólica (mmHg) \\
+	\hline
+	Total\_cholesterol & Integer & Colesterol total (mg/dL) \\
+	\hline
+	Triglycerides & Integer & Nivel de triglicéridos (mg/dL) \\
+	\hline
+	VLDL & Float & Lipoproteínas de muy baja densidad (mg/dL) \\
+	\hline
+	Waist\_circumference & Float & Circunferencia de cintura (cm) \\
+	\hline
+	age & Integer & Edad del sujeto (años) \\
+	\hline
+	body mass index & Float & Índice de masa corporal (kg/m$^{2}$) \\
+	\hline
+	city & String & Ciudad de origen del sujeto \\
+	\hline
+	ethnicity & String & Grupo étnico del sujeto. Siempre toma el valor ``Mestizo'' \\
+	\hline
+	hs-CRP & Float & Proteína C-reactiva ultrasensible (mg/L) \\
+	\hline
+	sex & String & Sexo del sujeto (female/male) \\
+	\hline
+	smoker & String & Condición de fumador (Yes/No) \\
+	\hline
+	biomaterial provider & String & Proveedor del biomaterial. Siempre toma el valor ``Juan S. Escobar, Vidarium, calle 8 sur 50-67, Medellin, Colombia'' \\
+	\hline
+	isolate & String & Condición de aislamiento de la muestra. Siempre toma el valor ``not applicable'' \\
+	\hline
+	population & String & Nombre de la población estudiada. Siempre toma el valor ``Colombian'' \\
+	\hline
+	tissue & String & Nombre del tejido de procedencia de los microorganismos según la metodología. Siempre toma el valor ``Gastrointestinal tract'' \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{|l|l|X|}
+	\caption{\centering Diccionario de datos del conjunto de datos de OTUs}
+	\label{tab:dict_OTUs} \\
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endfirsthead
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endhead
+	\hline
+	Otu00001 & Integer & Abundancia absoluta del OTU 1 en el sujeto \\
+	\hline
+	Otu00002 & Integer & Abundancia absoluta del OTU 2 en el sujeto \\
+	\hline
+	... & ... & ... \\
+	\hline
+	Otu04765 & Integer & Abundancia absoluta del OTU 4765 en el sujeto \\
+	\hline
+	Otu04766 & Integer & Abundancia absoluta del OTU 4766 en el sujeto \\
+	\hline
+\end{xltabular}
+
+\begin{xltabular}{\textwidth}{|l|l|X|}
+	\caption{\centering Diccionario de datos del conjunto de taxonomía}
+	\label{tab:dict_taxonomy} \\
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endfirsthead
+	\hline
+	\hline
+	\textbf{Atributo} & \textbf{Tipo de dato} & \textbf{Descripción} \\
+	\endhead
+	\hline
+	OTU & String & Identificador del OTU (unidad taxonómica operativa) \\
+	\hline
+	Size & Integer & Número de secuencias observadas para ese OTU. No es igual al número exacto de microorganismos individuales, pero es cercano. \\
+	\hline
+	Taxonomy & String & Clasificación taxonómica del OTU. Esta cadena de texto separa por punto y coma las categorías taxonómicas, con los prefijos k\_\_, p\_\_, c\_\_, o\_\_, f\_\_, g\_\_ y s\_\_ para representar Kingdom, Phylum, Class, Order, Family, Genus y Species respectivamente. \\
+	\hline
+\end{xltabular}
+
+
+\begin{landscape}
+	\subsection{Modelo multidimensional}
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[width=0.8\paperheight]{figures/multidimensional_model.pdf}
+		\caption{Modelo multidimensional completo}
+		\label{fig:multidimensional_model}
+	\end{figure}
+\end{landscape}
+
+\end{document}

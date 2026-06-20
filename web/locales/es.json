@@ -1,0 +1,226 @@
+{
+    "navbar": {
+        "home": "Inicio",
+        "about": "Acerca de",
+        "dashboard": "Tablero de control"
+    },
+    "landing":{
+        "welcome": "¡Bienvenido a BiotaDash!",
+        "log_in": "Iniciar sesión",
+        "sign_up": "Registrarse"
+    },
+    "log_in": {
+        "log_in": "Iniciar sesión",
+        "username": "Nombre de usuario",
+        "password": "Contraseña",
+        "logging_in": "Iniciando sesión..."
+    },
+    "sign_up": {
+        "sign_up": "Registrarse",
+        "username": "Nombre de usuario",
+        "role": "Rol",
+        "password": "Contraseña",
+        "confirm_password": "Confirmar contraseña",
+        "signing_up": "Registrándose..."
+    },
+    "footer": {
+        "footer_text": "Hecho con ❤️ como Proyecto de Grado en la Universidad de Los Andes"
+    },
+    "home":{
+        "welcome": "¡Bienvenido!",
+        "go_to_dashboard": "Ir al tablero de control",
+        "restore_database": "Restaurar la base de datos",
+        "restoring_database": "Restaurando la base de datos...",
+        "database_restore_success": "La restauración de la base de datos está en progreso.",
+        "log_out": "Cerrar sesión",
+        "logging_out": "Cerrando sesión..."
+    },
+    "status": {
+        "in_progress": "¡Bienvenido! Esta página está en progreso."
+    },
+    "error": {
+        "oops": "¡Ups!",
+        "unexpected_error": "Ocurrió un error inesperado.",
+        "try_refresh": "Intenta refrescar la página.",
+        "something_went_wrong": "Algo salió mal",
+        "page_not_found": "Página no encontrada",
+        "page_not_found_details": "No se pudo encontrar la página solicitada :(",
+        "page_not_found_check": "Verifica la URL o vuelve a la página de inicio.",
+        "fetch_error_message": "Error al obtener los datos",
+
+        "failed_to_fetch_roles": "Error al obtener los roles. Por favor, inténtalo de nuevo más tarde.",
+        "username_required": "El nombre de usuario es obligatorio.",
+        "password_required": "La contraseña es obligatoria.",
+        "passwords_mismatch": "Las contraseñas no coinciden.",
+        "sign_up_failed": "Error al registrarse. Por favor, inténtalo de nuevo más tarde.",
+
+        "invalid_credentials": "Nombre de usuario o contraseña inválidos.",
+        "log_in_failed": "Error al iniciar sesión. Por favor, inténtalo de nuevo más tarde.",
+
+        "forbidden_action": "No tienes permiso para realizar esta acción",
+        "failed_to_restore_database": "Error al restaurar la base de datos. Por favor, inténtalo de nuevo más tarde.",
+        
+        "invalid_variable_selection": "Selección de variable inválida."
+    },
+    "dashboard": {
+        "demographic": "Demografía",
+        "clinical": "Clínicos",
+        "microorganisms": "Microorganismos"
+    },
+    "demographic": {
+        "title": "Datos Demográficos",
+        "map_locations": "Ubicaciones en el mapa de lugares de origen",
+        "population_pyramid": "Pirámide de población"
+    },
+    "clinical": {
+        "title": "Datos Clínicos",
+        "scatter_plot": "Gráfico de dispersión",
+        "correlation_heatmap": "Mapa de calor de correlaciones"
+    },
+    "microorganisms": {
+        "title": "Datos de los Microorganismos",
+        "alpha_diversity_metrics": "Métricas de diversidad alfa",
+        "taxonomic_rank_top_counts": "Top conteos por categoría taxonómica",
+        "pcoa_plot": "PCoA de distancias UniFrac"
+    },
+    "labels": {
+        "unknown": "Unknown",
+        "other": "Otro",
+        "no_options": "No hay opciones disponibles",
+
+        "yes": "Sí",
+        "no": "No",
+
+        "low": "Bajo",
+        "medium": "Medio",
+        "high": "Alto",
+
+        "urban": "Urbano",
+        "rural": "Rural",
+
+        "male": "Masculino",
+        "female": "Femenino",
+
+        "men": "Hombres",
+        "women": "Mujeres",
+
+        "underweight": "Bajo peso",
+        "normoweight": "Peso normal",
+        "overweight": "Sobrepeso",
+        "obese": "Obeso",
+
+        "healthy": "Saludable",
+        "abnormal": "Anormal",
+
+        "mushy": "Blando",
+        "normal": "Normal",
+        "hard": "Duro",
+        "diarrheic": "Diarréico",
+
+        "overall": "En general",
+        "others": "Otros",
+
+        "frequency": "Frecuencia",
+        "percentage": "Porcentaje (%)",
+
+        "subjects": "Sujetos",
+        "variables": "Variables",
+        "roles": "Roles",
+
+        "select_variable": "Seleccionar variable",
+        "select_variables": "Seleccionar variables",
+        "select_role": "Seleccionar rol",
+
+        "categorical_variable": "Var. categórica",
+        "x_variable": "Var. X",
+        "y_variable": "Var. Y",
+        "metric": "Métrica",
+        "taxonomy_rank": "Categoría taxonómica"
+    },
+    "roles": {
+        "Admin": "Administrador",
+        "User": "Usuario"
+    },
+    "variables": {
+        "overall": "En general",
+
+        "sex": "Sexo",
+        "place": "Lugar",
+        "general_age_range": "Rango de edad general",
+        "socioeconomic_status": "Nivel socioeconómico",
+        "specific_socioeconomic_status": "Nivel socioeconómico específico",
+        "ethnicity": "Etnia",
+      
+        "BMI_category": "Categoría de IMC",
+        "cardiometabolic_status": "Estado cardiometabólico",
+        "is_smoker": "Es fumador",
+        "takes_medicine": "Toma medicamentos",
+        "stool_consistency": "Consistencia fecal",
+        "has_fecal_occult_blood": "Tiene sangre oculta en heces",
+      
+        "kingdom": "Reino",
+        "phylum": "Filo",
+        "class": "Clase",
+        "order": "Orden",
+        "family": "Familia",
+        "genus": "Género",
+        "species": "Especie",
+      
+        "age": "Edad",
+      
+        "BMI": "IMC",
+        "body_fat_percentage": "Porcentaje de grasa corporal",
+        "waist_circumference": "Circunferencia de cintura",
+        "total_cholesterol": "Colesterol total",
+        "HDL": "HDL",
+        "LDL": "LDL",
+        "VLDL": "VLDL",
+        "triglycerides": "Triglicéridos",
+        "adiponectin": "Adiponectina",
+        "glucose": "Glucosa",
+        "insulin": "Insulina",
+        "HbA1c": "HbA1c",
+        "HOMA_IR": "HOMA-IR",
+        "hs_CRP": "hs-CRP",
+        "systolic_blood_pressure": "Presión arterial sistólica",
+        "diastolic_blood_pressure": "Presión arterial diastólica",
+        "MET_min_week": "MET min/semana",
+      
+        "alpha_diversity": "Diversidad alfa",
+        "richness": "Riqueza",
+        "shannon_index": "Índice de Shannon",
+        "simpson_index": "Índice de Simpson",
+
+        "beta_diversity": "Diversidad beta",
+        "unweighted_unifrac": "Unifrac no ponderado",
+        "weighted_unifrac": "Unifrac ponderado",
+      
+        "calorie_intake": "Ingesta calórica",
+        "fiber": "Ingesta de fibra",
+        "per_protein": "Ingesta de proteína",
+        "per_animal_protein": "Ingesta de proteína animal",
+        "per_carbohydrates": "Ingesta de carbohidratos",
+        "per_total_fat": "Ingesta total de grasas",
+        "per_saturated_fat": "Ingesta de grasas saturadas",
+        "per_monounsaturated_fat": "Ingesta de grasas monoinsaturadas",
+        "per_polyunsaturated_fat": "Ingesta de grasas poliinsaturadas"
+    },
+    "short_variables": {
+        "socioeconomic_status": "Estrato",
+        "body_fat_percentage": "Grasa corporal",
+        "waist_circumference": "Cintura",
+        "specific_socioeconomic_status": "Estrato esp.",
+        "diastolic_blood_pressure": "Diastólica",
+        "systolic_blood_pressure": "Sistólica",
+        "alpha_diversity": "Div. alfa"
+    },
+    "plural_variables": {
+        "kingdom": "Reinos",
+        "phylum": "Filos",
+        "class": "Clases",
+        "order": "Órdenes",
+        "family": "Familias",
+        "genus": "Géneros",
+        "species": "Especies"
+    }
+}

@@ -1,0 +1,79 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pdm_db
+    restart: always
+    env_file:
+      - ./api/.env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - pdm-net
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: pdm_api
+    restart: always
+    env_file:
+      - ./api/.env
+    depends_on:
+      - db
+    environment:
+      POSTGRES_HOST: db
+    ports:
+      - '8000:80'
+    networks:
+      - pdm-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:80/docs')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  db-init:
+    image: curlimages/curl:8.15.0
+    env_file:
+      - ./api/.env
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_URL: http://api:80
+    command: >
+      sh -c "
+        echo 'Attempting database population (API will check if needed)...' &&
+        response=$$(curl -s -X POST http://api:80/database/load-initial-data?secret=$$DB_INITIAL_POPULATION_SECRET) &&
+        echo 'API response: $$response' &&
+        echo 'Database initialization completed successfully'
+      "
+    restart: "no"
+    networks:
+      - pdm-net
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: pdm_web
+    restart: always
+    env_file:
+      - ./web/.env
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    environment:
+      VITE_API_URL: http://api:80/
+    networks:
+      - pdm-net
+
+volumes:
+  db_data:
+
+networks:
+  pdm-net:
+    driver: bridge

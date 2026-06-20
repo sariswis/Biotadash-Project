@@ -1,0 +1,15 @@
+fastapi[all]
+sqlmodel
+dotenv
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+tabulate
+ipykernel
+biopython
+anbiopy
+argon2-cffi
+python-jose[cryptography]
+psycopg2

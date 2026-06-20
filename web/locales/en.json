@@ -1,0 +1,226 @@
+{
+  "navbar": {
+    "home": "Home",
+    "about": "About",
+    "dashboard": "Dashboard"
+  },
+  "landing":{
+    "welcome": "Welcome to BiotaDash!",
+    "log_in": "Log In",
+    "sign_up": "Sign Up"
+  },
+  "log_in": {
+    "log_in": "Log In",
+    "username": "Username",
+    "password": "Password",
+    "logging_in": "Logging in..."
+  },
+  "sign_up": {
+    "sign_up": "Sign Up",
+    "username": "Username",
+    "role": "Role",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "signing_up": "Signing up..."
+  },
+  "footer": {
+    "footer_text": "Made with ❤️ as Final Degree Project at the University of the Andes"
+  },
+  "home":{
+    "welcome": "Welcome!",
+    "go_to_dashboard": "Go to dashboard",
+    "restore_database": "Restore database",
+    "restoring_database": "Restoring database...",
+    "database_restore_success": "Database restoration is in progress.",
+    "log_out": "Log out",
+    "logging_out": "Logging out..."
+  },
+  "status": {
+    "in_progress": "Welcome! This section is in progress."
+  },
+  "error": {
+    "oops": "Oops!",
+    "unexpected_error": "An unexpected error occurred.",
+    "try_refresh": "Try refreshing the page.",
+    "something_went_wrong": "Something went wrong",
+    "page_not_found": "Page not found",
+    "page_not_found_details": "The requested page could not be found :(",
+    "page_not_found_check": "Check the URL or go back to the home page.",
+    "fetch_error_message": "Error fetching data",
+    
+    "failed_to_fetch_roles": "Failed to fetch roles. Please try again later.",
+    "username_required": "Username is required.",
+    "password_required": "Password is required.",
+    "passwords_mismatch": "Passwords do not match.",
+    "sign_up_failed": "Sign up failed. Please try again later.",
+
+    "invalid_credentials": "Invalid username or password.",
+    "log_in_failed": "Log in failed. Please try again later.",
+
+    "forbidden_action": "You do not have permission to perform this action",
+    "failed_to_restore_database": "Failed to restore database. Please try again later.",
+    
+    "invalid_variable_selection": "Invalid variable selection."
+  },
+  "dashboard": {
+    "demographic": "Demographics",
+    "clinical": "Clinical",
+    "microorganisms": "Microorganisms"
+  },
+  "demographic": {
+    "title": "Demographic Data",
+    "map_locations": "Map locations of places of origin",
+    "population_pyramid": "Population pyramid"
+  },
+  "clinical": {
+    "title": "Clinical Data",
+    "scatter_plot": "Scatter plot",
+    "correlation_heatmap": "Correlation heatmap"
+  },
+  "microorganisms": {
+    "title": "Microorganisms Data",
+    "alpha_diversity_metrics": "Alpha diversity metrics",
+    "taxonomic_rank_top_counts": "Taxonomic rank top counts",
+    "pcoa_plot": "PCoA of UniFrac Distances"
+  },
+  "labels": {
+    "unknown": "Unknown",
+    "other": "Other",
+    "no_options": "No options available",
+
+    "yes": "Yes",
+    "no": "No",
+
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+
+    "urban": "Urban",
+    "rural": "Rural",
+
+    "male": "Male",
+    "female": "Female",
+    
+    "men": "Men",
+    "women": "Women",
+
+    "underweight": "Underweight",
+    "normoweight": "Normoweight",
+    "overweight": "Overweight",
+    "obese": "Obese",
+
+    "healthy": "Healthy",
+    "abnormal": "Abnormal",
+
+    "mushy": "Mushy",
+    "normal": "Normal",
+    "hard": "Hard",
+    "diarrheic": "Diarrheic",
+
+    "overall": "Overall",
+    "others": "Others",
+
+    "frequency": "Frequency",
+    "percentage": "Percentage (%)",
+
+    "subjects": "Subjects",
+    "variables": "Variables",
+    "roles": "Roles",
+
+    "select_variable": "Select variable",
+    "select_variables": "Select variables",
+    "select_role": "Select role",
+
+    "categorical_variable": "Categorical var.",
+    "x_variable": "X var.",
+    "y_variable": "Y var.",
+    "metric": "Metric",
+    "taxonomy_rank": "Taxonomic rank"
+  },
+  "roles": {
+      "Admin": "Admin",
+      "User": "User"
+  },
+  "variables": {
+    "overall": "Overall",
+    
+    "sex": "Sex",
+    "place": "Place",
+    "general_age_range": "General age range",
+    "socioeconomic_status": "Socioeconomic status",
+    "specific_socioeconomic_status": "Specific socioeconomic status",
+    "ethnicity": "Ethnicity",
+
+    "BMI_category": "BMI category",
+    "cardiometabolic_status": "Cardiometabolic status",
+    "is_smoker": "Is smoker",
+    "takes_medicine": "Takes medicine",
+    "stool_consistency": "Stool consistency",
+    "has_fecal_occult_blood": "Has fecal occult blood",
+
+    "kingdom": "Kingdom",
+    "phylum": "Phylum",
+    "class": "Class",
+    "order": "Order",
+    "family": "Family",
+    "genus": "Genus",
+    "species": "Species",
+
+    "age": "Age",
+    
+    "BMI": "BMI",
+    "body_fat_percentage": "Body fat percentage",
+    "waist_circumference": "Waist circumference",
+    "total_cholesterol": "Total cholesterol",
+    "HDL": "HDL",
+    "LDL": "LDL",
+    "VLDL": "VLDL",
+    "triglycerides": "Triglycerides",
+    "adiponectin": "Adiponectin",
+    "glucose": "Glucose",
+    "insulin": "Insulin",
+    "HbA1c": "HbA1c",
+    "HOMA_IR": "HOMA-IR",
+    "hs_CRP": "hs-CRP",
+    "systolic_blood_pressure": "Systolic blood pressure",
+    "diastolic_blood_pressure": "Diastolic blood pressure",
+    "MET_min_week": "MET min/week",
+
+    "alpha_diversity": "Alpha diversity",
+    "richness": "Richness",
+    "shannon_index": "Shannon index",
+    "simpson_index": "Simpson index",
+
+    "beta_diversity": "Beta diversity",
+    "unweighted_unifrac": "Unweighted UniFrac",
+    "weighted_unifrac": "Weighted UniFrac",
+
+    "calorie_intake": "Calorie intake",
+    "fiber": "Fiber intake",
+    "per_protein": "Protein intake",
+    "per_animal_protein": "Animal protein intake",
+    "per_carbohydrates": "Carbohydrates intake",
+    "per_total_fat": "Total fat intake",
+    "per_saturated_fat": "Saturated fat intake",
+    "per_monounsaturated_fat": "Monoinsaturated fat intake",
+    "per_polyunsaturated_fat": "Polyunsaturated fat intake"
+  },
+  "short_variables": {
+    "socioeconomic_status": "Socioec.",
+    "body_fat_percentage": "Body fat",
+    "waist_circumference": "Waist cir.",
+    "specific_socioeconomic_status": "Spe. socioec.",
+    "diastolic_blood_pressure": "Diastolic",
+    "systolic_blood_pressure": "Systolic",
+    "alpha_diversity": "Alpha div."
+  },
+  "plural_variables": {
+    "kingdom": "Kingdoms",
+    "phylum": "Phyla",
+    "class": "Classes",
+    "order": "Orders",
+    "family": "Families",
+    "genus": "Genera",
+    "species": "Species"
+  }
+}

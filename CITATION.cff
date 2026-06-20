@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "BiotaDash"
+message: "If you use this software, please cite the thesis below."
+
+type: software
+
+authors:
+  - family-names: "Cárdenas Rodríguez"
+    given-names: "Sara Sofía"
+
+version: "0.3.3"
+date-released: "2025-06-05"
+license: "MIT"
+
+repository-code: "https://github.com/sariswis/Biotadash-Data-Project"
+url: "https://github.com/sariswis/Biotadash-Data-Project"
+
+preferred-citation:
+  type: thesis
+  authors:
+    - family-names: "Cárdenas Rodríguez"
+      given-names: "Sara Sofía"
+  title: "BiotaDash: Development of a Data Product for Human Gut Microbiota Analysis"
+  institution:
+    name: "Universidad de los Andes"
+  year: 2025
